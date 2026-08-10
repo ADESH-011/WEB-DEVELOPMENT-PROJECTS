@@ -398,3 +398,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `media/video`
 - **Focus:** Applied cross-browser notes review covering http 206 streaming & single decoder.
 
+### 390px/1093px/1440px viewport checks (cross-browser notes)
+
+- **Date:** 2026-08-10
+- **Area:** `qa/responsive`
+- **Focus:** Applied cross-browser notes review covering 390px/1093px/1440px viewport checks.
+
