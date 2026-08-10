@@ -380,3 +380,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `web-perf-01`
 - **Note:** Documented asset weight, script execution, DOM update batching, and rendering budget checks (pass 1).
 
+### 390px/1093px/1440px viewport checks (loading & paint budget)
+
+- **Date:** 2026-08-10
+- **Area:** `qa/responsive`
+- **Focus:** Applied loading & paint budget review covering 390px/1093px/1440px viewport checks.
+
