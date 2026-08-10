@@ -386,3 +386,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `qa/responsive`
 - **Focus:** Applied loading & paint budget review covering 390px/1093px/1440px viewport checks.
 
+### 390px/1093px/1440px viewport checks (accessibility & link audit)
+
+- **Date:** 2026-08-10
+- **Area:** `qa/responsive`
+- **Focus:** Applied accessibility & link audit review covering 390px/1093px/1440px viewport checks.
+
