@@ -404,3 +404,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `qa/responsive`
 - **Focus:** Applied cross-browser notes review covering 390px/1093px/1440px viewport checks.
 
+### Static hosting & path integrity (accessibility & link audit)
+
+- **Date:** 2026-08-10
+- **Area:** `deploy/pages`
+- **Focus:** Applied accessibility & link audit review covering static hosting & path integrity.
+
