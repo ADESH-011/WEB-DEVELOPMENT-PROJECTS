@@ -428,3 +428,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `html/seo`
 - **Focus:** Applied implementation notes review covering canonical, og & json-ld metadata.
 
+### 390px/1093px/1440px viewport checks (verification checklist)
+
+- **Date:** 2026-08-18
+- **Area:** `qa/responsive`
+- **Focus:** Applied verification checklist review covering 390px/1093px/1440px viewport checks.
+
