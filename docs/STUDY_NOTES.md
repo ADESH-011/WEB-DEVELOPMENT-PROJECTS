@@ -416,3 +416,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `media/video`
 - **Focus:** Applied key takeaways review covering http 206 streaming & single decoder.
 
+### Reduced motion & GPU layers (design-token consistency)
+
+- **Date:** 2026-08-18
+- **Area:** `css/motion`
+- **Focus:** Applied design-token consistency review covering reduced motion & gpu layers.
+
