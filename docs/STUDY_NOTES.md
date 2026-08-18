@@ -422,3 +422,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `css/motion`
 - **Focus:** Applied design-token consistency review covering reduced motion & gpu layers.
 
+### Canonical, OG & JSON-LD metadata (implementation notes)
+
+- **Date:** 2026-08-18
+- **Area:** `html/seo`
+- **Focus:** Applied implementation notes review covering canonical, og & json-ld metadata.
+
