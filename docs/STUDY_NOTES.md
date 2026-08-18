@@ -410,3 +410,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `deploy/pages`
 - **Focus:** Applied accessibility & link audit review covering static hosting & path integrity.
 
+### HTTP 206 streaming & single decoder (key takeaways)
+
+- **Date:** 2026-08-18
+- **Area:** `media/video`
+- **Focus:** Applied key takeaways review covering http 206 streaming & single decoder.
+
