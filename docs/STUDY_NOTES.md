@@ -464,3 +464,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `css/type`
 - **Focus:** Applied design-token consistency review covering fluid clamp() & tabular numerals.
 
+### Overflow-safe CSS Grid layouts (loading & paint budget)
+
+- **Date:** 2026-08-19
+- **Area:** `css/grid`
+- **Focus:** Applied loading & paint budget review covering overflow-safe css grid layouts.
+
