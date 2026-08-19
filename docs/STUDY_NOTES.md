@@ -440,3 +440,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `html/seo`
 - **Focus:** Applied design-token consistency review covering canonical, og & json-ld metadata.
 
+### 390px/1093px/1440px viewport checks (design-token consistency)
+
+- **Date:** 2026-08-19
+- **Area:** `qa/responsive`
+- **Focus:** Applied design-token consistency review covering 390px/1093px/1440px viewport checks.
+
