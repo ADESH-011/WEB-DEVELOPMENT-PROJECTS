@@ -458,3 +458,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `css/type`
 - **Focus:** Applied cross-browser notes review covering fluid clamp() & tabular numerals.
 
+### Fluid clamp() & tabular numerals (design-token consistency)
+
+- **Date:** 2026-08-19
+- **Area:** `css/type`
+- **Focus:** Applied design-token consistency review covering fluid clamp() & tabular numerals.
+
