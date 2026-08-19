@@ -470,3 +470,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `css/grid`
 - **Focus:** Applied loading & paint budget review covering overflow-safe css grid layouts.
 
+### Fluid clamp() & tabular numerals (key takeaways)
+
+- **Date:** 2026-08-19
+- **Area:** `css/type`
+- **Focus:** Applied key takeaways review covering fluid clamp() & tabular numerals.
+
