@@ -452,3 +452,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `media/video`
 - **Focus:** Applied implementation notes review covering http 206 streaming & single decoder.
 
+### Fluid clamp() & tabular numerals (cross-browser notes)
+
+- **Date:** 2026-08-19
+- **Area:** `css/type`
+- **Focus:** Applied cross-browser notes review covering fluid clamp() & tabular numerals.
+
