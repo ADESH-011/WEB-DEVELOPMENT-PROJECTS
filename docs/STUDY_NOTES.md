@@ -476,3 +476,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `css/type`
 - **Focus:** Applied key takeaways review covering fluid clamp() & tabular numerals.
 
+### Static hosting & path integrity (loading & paint budget)
+
+- **Date:** 2026-08-22
+- **Area:** `deploy/pages`
+- **Focus:** Applied loading & paint budget review covering static hosting & path integrity.
+
