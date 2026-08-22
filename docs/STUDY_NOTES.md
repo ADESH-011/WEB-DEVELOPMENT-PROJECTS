@@ -482,3 +482,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `deploy/pages`
 - **Focus:** Applied loading & paint budget review covering static hosting & path integrity.
 
+### Landmarks, contrast & focus rings (accessibility & link audit)
+
+- **Date:** 2026-08-22
+- **Area:** `html/aria`
+- **Focus:** Applied accessibility & link audit review covering landmarks, contrast & focus rings.
+
