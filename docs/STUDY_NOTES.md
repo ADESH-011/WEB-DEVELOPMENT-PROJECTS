@@ -488,3 +488,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `html/aria`
 - **Focus:** Applied accessibility & link audit review covering landmarks, contrast & focus rings.
 
+### Reduced motion & GPU layers (accessibility & link audit)
+
+- **Date:** 2026-08-22
+- **Area:** `css/motion`
+- **Focus:** Applied accessibility & link audit review covering reduced motion & gpu layers.
+
