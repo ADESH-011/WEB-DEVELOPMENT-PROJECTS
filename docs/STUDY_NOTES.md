@@ -512,3 +512,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `media/video`
 - **Focus:** Applied debugging notes review covering http 206 streaming & single decoder.
 
+### HTTP 206 streaming & single decoder (deployment reference)
+
+- **Date:** 2026-08-31
+- **Area:** `media/video`
+- **Focus:** Applied deployment reference review covering http 206 streaming & single decoder.
+
