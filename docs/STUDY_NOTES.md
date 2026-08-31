@@ -500,3 +500,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `html/seo`
 - **Focus:** Applied loading & paint budget review covering canonical, og & json-ld metadata.
 
+### Landmarks, contrast & focus rings (design-token consistency)
+
+- **Date:** 2026-08-31
+- **Area:** `html/aria`
+- **Focus:** Applied design-token consistency review covering landmarks, contrast & focus rings.
+
