@@ -506,3 +506,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `html/aria`
 - **Focus:** Applied design-token consistency review covering landmarks, contrast & focus rings.
 
+### HTTP 206 streaming & single decoder (debugging notes)
+
+- **Date:** 2026-08-31
+- **Area:** `media/video`
+- **Focus:** Applied debugging notes review covering http 206 streaming & single decoder.
+
