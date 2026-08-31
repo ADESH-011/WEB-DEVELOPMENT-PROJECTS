@@ -494,3 +494,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `css/motion`
 - **Focus:** Applied accessibility & link audit review covering reduced motion & gpu layers.
 
+### Canonical, OG & JSON-LD metadata (loading & paint budget)
+
+- **Date:** 2026-08-31
+- **Area:** `html/seo`
+- **Focus:** Applied loading & paint budget review covering canonical, og & json-ld metadata.
+
