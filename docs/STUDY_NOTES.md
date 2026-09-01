@@ -548,3 +548,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `html/aria`
 - **Focus:** Applied key takeaways review covering landmarks, contrast & focus rings.
 
+### Fluid clamp() & tabular numerals (verification checklist)
+
+- **Date:** 2026-09-01
+- **Area:** `css/type`
+- **Focus:** Applied verification checklist review covering fluid clamp() & tabular numerals.
+
