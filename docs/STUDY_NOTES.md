@@ -524,3 +524,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `html/aria`
 - **Focus:** Applied debugging notes review covering landmarks, contrast & focus rings.
 
+### Posters, thumbs & cache versioning (layout review log)
+
+- **Date:** 2026-09-01
+- **Area:** `media/assets`
+- **Focus:** Applied layout review log review covering posters, thumbs & cache versioning.
+
