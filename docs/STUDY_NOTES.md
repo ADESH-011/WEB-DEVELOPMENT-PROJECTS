@@ -542,3 +542,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `media/assets`
 - **Focus:** Applied cross-browser notes review covering posters, thumbs & cache versioning.
 
+### Landmarks, contrast & focus rings (key takeaways)
+
+- **Date:** 2026-09-01
+- **Area:** `html/aria`
+- **Focus:** Applied key takeaways review covering landmarks, contrast & focus rings.
+
