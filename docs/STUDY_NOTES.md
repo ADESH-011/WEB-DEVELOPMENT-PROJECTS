@@ -530,3 +530,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `media/assets`
 - **Focus:** Applied layout review log review covering posters, thumbs & cache versioning.
 
+### Posters, thumbs & cache versioning (design-token consistency)
+
+- **Date:** 2026-09-01
+- **Area:** `media/assets`
+- **Focus:** Applied design-token consistency review covering posters, thumbs & cache versioning.
+
