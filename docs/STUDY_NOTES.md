@@ -518,3 +518,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `media/video`
 - **Focus:** Applied deployment reference review covering http 206 streaming & single decoder.
 
+### Landmarks, contrast & focus rings (debugging notes)
+
+- **Date:** 2026-09-01
+- **Area:** `html/aria`
+- **Focus:** Applied debugging notes review covering landmarks, contrast & focus rings.
+
