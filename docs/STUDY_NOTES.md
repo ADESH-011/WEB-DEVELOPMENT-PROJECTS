@@ -554,3 +554,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `css/type`
 - **Focus:** Applied verification checklist review covering fluid clamp() & tabular numerals.
 
+### Canonical, OG & JSON-LD metadata (deployment reference)
+
+- **Date:** 2026-09-01
+- **Area:** `html/seo`
+- **Focus:** Applied deployment reference review covering canonical, og & json-ld metadata.
+
