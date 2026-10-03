@@ -14,3 +14,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `gpu-layer`
 - **Note:** Promote full-bleed background `<video>` elements with `transform: translateZ(0)` to avoid overlay repaint stalls.
 
+## UI & responsive check note #6
+
+- **Date:** 2026-10-03
+- **Topic:** `ui-audit-06`
+- **Note:** Logged layout, typography, spacing, and contrast refinement checks for responsive web interfaces (audit pass 6).
+
