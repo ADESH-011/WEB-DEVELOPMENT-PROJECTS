@@ -38,3 +38,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `focus-visible`
 - **Note:** Use `:focus-visible` outlines on interactive controls so keyboard navigation stays clear without distracting mouse clicks.
 
+## UI & responsive check note #8
+
+- **Date:** 2026-10-07
+- **Topic:** `ui-audit-08`
+- **Note:** Logged layout, typography, spacing, and contrast refinement checks for responsive web interfaces (audit pass 8).
+
