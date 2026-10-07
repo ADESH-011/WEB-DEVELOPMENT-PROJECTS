@@ -26,3 +26,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `web-perf-07`
 - **Note:** Documented asset weight, script execution, DOM update batching, and rendering budget checks (pass 7).
 
+## Limiting active 4K video decoders
+
+- **Date:** 2026-10-07
+- **Topic:** `single-decoder`
+- **Note:** Unload inactive `<video>` sources (`removeAttribute('src'); load()`) to avoid exhausting hardware decoder pools.
+
