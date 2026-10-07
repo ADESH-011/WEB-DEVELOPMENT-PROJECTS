@@ -32,3 +32,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `single-decoder`
 - **Note:** Unload inactive `<video>` sources (`removeAttribute('src'); load()`) to avoid exhausting hardware decoder pools.
 
+## Keyboard focus visibility
+
+- **Date:** 2026-10-07
+- **Topic:** `focus-visible`
+- **Note:** Use `:focus-visible` outlines on interactive controls so keyboard navigation stays clear without distracting mouse clicks.
+
