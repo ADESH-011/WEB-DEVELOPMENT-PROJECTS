@@ -50,3 +50,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `font-subsets`
 - **Note:** Remove unused Google Font families from `<link>` requests to shorten critical render paths.
 
+## UI & responsive check note #4
+
+- **Date:** 2026-10-08
+- **Topic:** `ui-audit-04`
+- **Note:** Logged layout, typography, spacing, and contrast refinement checks for responsive web interfaces (audit pass 4).
+
