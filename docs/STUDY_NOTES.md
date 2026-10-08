@@ -44,3 +44,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `ui-audit-08`
 - **Note:** Logged layout, typography, spacing, and contrast refinement checks for responsive web interfaces (audit pass 8).
 
+## Trimming unused webfont families
+
+- **Date:** 2026-10-08
+- **Topic:** `font-subsets`
+- **Note:** Remove unused Google Font families from `<link>` requests to shorten critical render paths.
+
