@@ -566,3 +566,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `deploy/pages`
 - **Focus:** Applied key takeaways review covering static hosting & path integrity.
 
+### Posters, thumbs & cache versioning (debugging notes)
+
+- **Date:** 2026-10-09
+- **Area:** `media/assets`
+- **Focus:** Applied debugging notes review covering posters, thumbs & cache versioning.
+
