@@ -590,3 +590,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `css/grid`
 - **Focus:** Applied verification checklist review covering overflow-safe css grid layouts.
 
+### Fluid clamp() & tabular numerals (layout review log)
+
+- **Date:** 2026-10-09
+- **Area:** `css/type`
+- **Focus:** Applied layout review log review covering fluid clamp() & tabular numerals.
+
