@@ -578,3 +578,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `html/aria`
 - **Focus:** Applied verification checklist review covering landmarks, contrast & focus rings.
 
+### Overflow-safe CSS Grid layouts (layout review log)
+
+- **Date:** 2026-10-09
+- **Area:** `css/grid`
+- **Focus:** Applied layout review log review covering overflow-safe css grid layouts.
+
