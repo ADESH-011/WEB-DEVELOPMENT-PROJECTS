@@ -602,3 +602,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `css/motion`
 - **Focus:** Applied deployment reference review covering reduced motion & gpu layers.
 
+### Landmarks, contrast & focus rings (implementation notes)
+
+- **Date:** 2026-10-09
+- **Area:** `html/aria`
+- **Focus:** Applied implementation notes review covering landmarks, contrast & focus rings.
+
