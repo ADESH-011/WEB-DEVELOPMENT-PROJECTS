@@ -608,3 +608,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `html/aria`
 - **Focus:** Applied implementation notes review covering landmarks, contrast & focus rings.
 
+### Canonical, OG & JSON-LD metadata (cross-browser notes)
+
+- **Date:** 2026-10-09
+- **Area:** `html/seo`
+- **Focus:** Applied cross-browser notes review covering canonical, og & json-ld metadata.
+
