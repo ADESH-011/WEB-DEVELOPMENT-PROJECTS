@@ -560,3 +560,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `html/seo`
 - **Focus:** Applied deployment reference review covering canonical, og & json-ld metadata.
 
+### Static hosting & path integrity (key takeaways)
+
+- **Date:** 2026-10-09
+- **Area:** `deploy/pages`
+- **Focus:** Applied key takeaways review covering static hosting & path integrity.
+
