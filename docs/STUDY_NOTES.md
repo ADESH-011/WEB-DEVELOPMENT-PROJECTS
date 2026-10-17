@@ -86,3 +86,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `ui-audit-09`
 - **Note:** Logged layout, typography, spacing, and contrast refinement checks for responsive web interfaces (audit pass 9).
 
+## Mobile viewport overflow checks
+
+- **Date:** 2026-10-17
+- **Topic:** `overflow-audit`
+- **Note:** Verify `scrollWidth <= innerWidth` at `390x844` and intermediate split-screen widths (~`1093px`).
+
