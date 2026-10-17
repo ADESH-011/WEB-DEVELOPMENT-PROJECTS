@@ -92,3 +92,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `overflow-audit`
 - **Note:** Verify `scrollWidth <= innerWidth` at `390x844` and intermediate split-screen widths (~`1093px`).
 
+## Frontend loading & runtime note #12
+
+- **Date:** 2026-10-17
+- **Topic:** `web-perf-12`
+- **Note:** Documented asset weight, script execution, DOM update batching, and rendering budget checks (pass 12).
+
