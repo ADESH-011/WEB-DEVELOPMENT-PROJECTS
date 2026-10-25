@@ -98,3 +98,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `web-perf-12`
 - **Note:** Documented asset weight, script execution, DOM update batching, and rendering budget checks (pass 12).
 
+## H.264 vs HEVC browser compatibility
+
+- **Date:** 2026-10-25
+- **Topic:** `codec-compat`
+- **Note:** Prefer H.264 (`avc1`) over HEVC (`hvc1`) for universal playback across Windows/Linux Firefox and Chrome.
+
