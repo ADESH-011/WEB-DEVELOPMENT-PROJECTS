@@ -104,3 +104,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `codec-compat`
 - **Note:** Prefer H.264 (`avc1`) over HEVC (`hvc1`) for universal playback across Windows/Linux Firefox and Chrome.
 
+## UI & responsive check note #17
+
+- **Date:** 2026-10-27
+- **Topic:** `ui-audit-17`
+- **Note:** Logged layout, typography, spacing, and contrast refinement checks for responsive web interfaces (audit pass 17).
+
