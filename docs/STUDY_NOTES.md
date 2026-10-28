@@ -110,3 +110,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `ui-audit-17`
 - **Note:** Logged layout, typography, spacing, and contrast refinement checks for responsive web interfaces (audit pass 17).
 
+## Fluid typography with clamp()
+
+- **Date:** 2026-10-28
+- **Topic:** `clamp-fluid`
+- **Note:** Scale headings smoothly with `clamp(min, vw, max)` to reduce breakpoint jumps across tablet and laptop widths.
+
