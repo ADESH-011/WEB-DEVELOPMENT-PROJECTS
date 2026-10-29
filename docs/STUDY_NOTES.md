@@ -116,3 +116,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `clamp-fluid`
 - **Note:** Scale headings smoothly with `clamp(min, vw, max)` to reduce breakpoint jumps across tablet and laptop widths.
 
+## Least-privilege Content-Security-Policy
+
+- **Date:** 2026-10-29
+- **Topic:** `csp-meta`
+- **Note:** Restrict `script-src`, `style-src`, `media-src`, and `img-src` explicitly to required origins.
+
