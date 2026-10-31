@@ -638,3 +638,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `css/motion`
 - **Focus:** Applied implementation notes review covering reduced motion & gpu layers.
 
+### 390px/1093px/1440px viewport checks (key takeaways)
+
+- **Date:** 2026-10-31
+- **Area:** `qa/responsive`
+- **Focus:** Applied key takeaways review covering 390px/1093px/1440px viewport checks.
+
