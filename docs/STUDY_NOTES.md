@@ -614,3 +614,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `html/seo`
 - **Focus:** Applied cross-browser notes review covering canonical, og & json-ld metadata.
 
+### Fluid clamp() & tabular numerals (debugging notes)
+
+- **Date:** 2026-10-31
+- **Area:** `css/type`
+- **Focus:** Applied debugging notes review covering fluid clamp() & tabular numerals.
+
