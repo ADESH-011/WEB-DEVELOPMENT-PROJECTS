@@ -656,3 +656,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `html/aria`
 - **Focus:** Applied cross-browser notes review covering landmarks, contrast & focus rings.
 
+### HTTP 206 streaming & single decoder (verification checklist)
+
+- **Date:** 2026-10-31
+- **Area:** `media/video`
+- **Focus:** Applied verification checklist review covering http 206 streaming & single decoder.
+
