@@ -650,3 +650,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `media/assets`
 - **Focus:** Applied verification checklist review covering posters, thumbs & cache versioning.
 
+### Landmarks, contrast & focus rings (cross-browser notes)
+
+- **Date:** 2026-10-31
+- **Area:** `html/aria`
+- **Focus:** Applied cross-browser notes review covering landmarks, contrast & focus rings.
+
