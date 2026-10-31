@@ -632,3 +632,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `css/type`
 - **Focus:** Applied accessibility & link audit review covering fluid clamp() & tabular numerals.
 
+### Reduced motion & GPU layers (implementation notes)
+
+- **Date:** 2026-10-31
+- **Area:** `css/motion`
+- **Focus:** Applied implementation notes review covering reduced motion & gpu layers.
+
