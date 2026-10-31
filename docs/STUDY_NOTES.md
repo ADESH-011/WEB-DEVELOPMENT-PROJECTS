@@ -620,3 +620,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `css/type`
 - **Focus:** Applied debugging notes review covering fluid clamp() & tabular numerals.
 
+### Fluid clamp() & tabular numerals (implementation notes)
+
+- **Date:** 2026-10-31
+- **Area:** `css/type`
+- **Focus:** Applied implementation notes review covering fluid clamp() & tabular numerals.
+
