@@ -668,3 +668,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `css/grid`
 - **Focus:** Applied cross-browser notes review covering overflow-safe css grid layouts.
 
+### Overflow-safe CSS Grid layouts (deployment reference)
+
+- **Date:** 2026-11-03
+- **Area:** `css/grid`
+- **Focus:** Applied deployment reference review covering overflow-safe css grid layouts.
+
