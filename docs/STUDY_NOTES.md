@@ -680,3 +680,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `html/seo`
 - **Focus:** Applied key takeaways review covering canonical, og & json-ld metadata.
 
+### Reduced motion & GPU layers (layout review log)
+
+- **Date:** 2026-11-03
+- **Area:** `css/motion`
+- **Focus:** Applied layout review log review covering reduced motion & gpu layers.
+
