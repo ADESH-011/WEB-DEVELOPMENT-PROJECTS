@@ -662,3 +662,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `media/video`
 - **Focus:** Applied verification checklist review covering http 206 streaming & single decoder.
 
+### Overflow-safe CSS Grid layouts (cross-browser notes)
+
+- **Date:** 2026-11-03
+- **Area:** `css/grid`
+- **Focus:** Applied cross-browser notes review covering overflow-safe css grid layouts.
+
