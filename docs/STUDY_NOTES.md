@@ -674,3 +674,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `css/grid`
 - **Focus:** Applied deployment reference review covering overflow-safe css grid layouts.
 
+### Canonical, OG & JSON-LD metadata (key takeaways)
+
+- **Date:** 2026-11-03
+- **Area:** `html/seo`
+- **Focus:** Applied key takeaways review covering canonical, og & json-ld metadata.
+
