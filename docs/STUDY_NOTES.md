@@ -122,3 +122,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `csp-meta`
 - **Note:** Restrict `script-src`, `style-src`, `media-src`, and `img-src` explicitly to required origins.
 
+## Comfortable mobile tap targets
+
+- **Date:** 2026-11-04
+- **Topic:** `touch-targets`
+- **Note:** Keep icon toggles and drawer controls cleanly spaced and readable down to `390px` mobile viewports.
+
