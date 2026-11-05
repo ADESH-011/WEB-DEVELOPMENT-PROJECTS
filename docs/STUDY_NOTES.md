@@ -692,3 +692,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `qa/responsive`
 - **Focus:** Applied implementation notes review covering 390px/1093px/1440px viewport checks.
 
+### Overflow-safe CSS Grid layouts (implementation notes)
+
+- **Date:** 2026-11-05
+- **Area:** `css/grid`
+- **Focus:** Applied implementation notes review covering overflow-safe css grid layouts.
+
