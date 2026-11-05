@@ -128,3 +128,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `touch-targets`
 - **Note:** Keep icon toggles and drawer controls cleanly spaced and readable down to `390px` mobile viewports.
 
+## UI & responsive check note #13
+
+- **Date:** 2026-11-05
+- **Topic:** `ui-audit-13`
+- **Note:** Logged layout, typography, spacing, and contrast refinement checks for responsive web interfaces (audit pass 13).
+
