@@ -698,3 +698,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `css/grid`
 - **Focus:** Applied implementation notes review covering overflow-safe css grid layouts.
 
+### HTTP 206 streaming & single decoder (loading & paint budget)
+
+- **Date:** 2026-11-05
+- **Area:** `media/video`
+- **Focus:** Applied loading & paint budget review covering http 206 streaming & single decoder.
+
