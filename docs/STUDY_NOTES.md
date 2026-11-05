@@ -704,3 +704,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `media/video`
 - **Focus:** Applied loading & paint budget review covering http 206 streaming & single decoder.
 
+### Reduced motion & GPU layers (key takeaways)
+
+- **Date:** 2026-11-05
+- **Area:** `css/motion`
+- **Focus:** Applied key takeaways review covering reduced motion & gpu layers.
+
