@@ -134,3 +134,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `ui-audit-13`
 - **Note:** Logged layout, typography, spacing, and contrast refinement checks for responsive web interfaces (audit pass 13).
 
+## Pre-launch zero-error walkthrough
+
+- **Date:** 2026-11-06
+- **Topic:** `console-zero`
+- **Note:** Validate balanced HTML tags, unique IDs, syntax via `node --check`, and zero runtime console/network errors.
+
