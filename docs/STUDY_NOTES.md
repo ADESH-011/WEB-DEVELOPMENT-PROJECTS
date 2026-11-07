@@ -140,3 +140,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `console-zero`
 - **Note:** Validate balanced HTML tags, unique IDs, syntax via `node --check`, and zero runtime console/network errors.
 
+## Frontend loading & runtime note #2
+
+- **Date:** 2026-11-07
+- **Topic:** `web-perf-02`
+- **Note:** Documented asset weight, script execution, DOM update batching, and rendering budget checks (pass 2).
+
