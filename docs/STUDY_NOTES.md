@@ -146,3 +146,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `web-perf-02`
 - **Note:** Documented asset weight, script execution, DOM update batching, and rendering budget checks (pass 2).
 
+## Sitemap, robots.txt, and canonical URLs
+
+- **Date:** 2026-11-09
+- **Topic:** `seo-sitemap`
+- **Note:** Pair `robots.txt`, `sitemap.xml`, `<link rel='canonical'>`, and JSON-LD `WebSite` schema for clean indexing.
+
