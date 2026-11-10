@@ -728,3 +728,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `deploy/pages`
 - **Focus:** Applied implementation notes review covering static hosting & path integrity.
 
+### Fluid clamp() & tabular numerals (deployment reference)
+
+- **Date:** 2026-11-10
+- **Area:** `css/type`
+- **Focus:** Applied deployment reference review covering fluid clamp() & tabular numerals.
+
