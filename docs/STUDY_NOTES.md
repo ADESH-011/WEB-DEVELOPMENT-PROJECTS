@@ -182,3 +182,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `grid-minmax`
 - **Note:** Use `minmax(0, 1fr)` instead of bare `1fr` so long content never forces grid items wider than the viewport.
 
+## Frontend loading & runtime note #3
+
+- **Date:** 2026-11-10
+- **Topic:** `web-perf-03`
+- **Note:** Documented asset weight, script execution, DOM update batching, and rendering budget checks (pass 3).
+
