@@ -158,3 +158,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `gh-pages-nojekyll`
 - **Note:** Commit an empty `.nojekyll` file at repo root so static files and folders serve directly without filtering.
 
+## Accessible landmark hierarchy
+
+- **Date:** 2026-11-10
+- **Topic:** `semantic-landmarks`
+- **Note:** Structure pages with one `<h1>`, `<header>`, `<nav>`, `<main>`, `<aside>`, and `<footer role='contentinfo'>`.
+
