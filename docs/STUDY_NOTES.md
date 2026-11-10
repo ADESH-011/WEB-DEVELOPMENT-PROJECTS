@@ -164,3 +164,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `semantic-landmarks`
 - **Note:** Structure pages with one `<h1>`, `<header>`, `<nav>`, `<main>`, `<aside>`, and `<footer role='contentinfo'>`.
 
+## UI & responsive check note #5
+
+- **Date:** 2026-11-10
+- **Topic:** `ui-audit-05`
+- **Note:** Logged layout, typography, spacing, and contrast refinement checks for responsive web interfaces (audit pass 5).
+
