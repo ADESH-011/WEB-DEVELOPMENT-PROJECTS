@@ -716,3 +716,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `css/motion`
 - **Focus:** Applied loading & paint budget review covering reduced motion & gpu layers.
 
+### HTTP 206 streaming & single decoder (layout review log)
+
+- **Date:** 2026-11-10
+- **Area:** `media/video`
+- **Focus:** Applied layout review log review covering http 206 streaming & single decoder.
+
