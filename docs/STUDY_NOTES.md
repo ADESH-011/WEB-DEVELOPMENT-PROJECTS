@@ -710,3 +710,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `css/motion`
 - **Focus:** Applied key takeaways review covering reduced motion & gpu layers.
 
+### Reduced motion & GPU layers (loading & paint budget)
+
+- **Date:** 2026-11-10
+- **Area:** `css/motion`
+- **Focus:** Applied loading & paint budget review covering reduced motion & gpu layers.
+
