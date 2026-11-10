@@ -176,3 +176,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `ui-audit-18`
 - **Note:** Logged layout, typography, spacing, and contrast refinement checks for responsive web interfaces (audit pass 18).
 
+## Overflow-safe CSS Grid tracks
+
+- **Date:** 2026-11-10
+- **Topic:** `grid-minmax`
+- **Note:** Use `minmax(0, 1fr)` instead of bare `1fr` so long content never forces grid items wider than the viewport.
+
