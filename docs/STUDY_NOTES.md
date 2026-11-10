@@ -152,3 +152,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `seo-sitemap`
 - **Note:** Pair `robots.txt`, `sitemap.xml`, `<link rel='canonical'>`, and JSON-LD `WebSite` schema for clean indexing.
 
+## Disabling Jekyll on GitHub Pages
+
+- **Date:** 2026-11-10
+- **Topic:** `gh-pages-nojekyll`
+- **Note:** Commit an empty `.nojekyll` file at repo root so static files and folders serve directly without filtering.
+
