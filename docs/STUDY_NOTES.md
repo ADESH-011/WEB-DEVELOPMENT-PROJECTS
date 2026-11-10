@@ -722,3 +722,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `media/video`
 - **Focus:** Applied layout review log review covering http 206 streaming & single decoder.
 
+### Static hosting & path integrity (implementation notes)
+
+- **Date:** 2026-11-10
+- **Area:** `deploy/pages`
+- **Focus:** Applied implementation notes review covering static hosting & path integrity.
+
