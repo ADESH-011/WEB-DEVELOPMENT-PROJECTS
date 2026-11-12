@@ -752,3 +752,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `deploy/pages`
 - **Focus:** Applied debugging notes review covering static hosting & path integrity.
 
+### Posters, thumbs & cache versioning (loading & paint budget)
+
+- **Date:** 2026-11-12
+- **Area:** `media/assets`
+- **Focus:** Applied loading & paint budget review covering posters, thumbs & cache versioning.
+
