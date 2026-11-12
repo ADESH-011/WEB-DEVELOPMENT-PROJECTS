@@ -740,3 +740,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `css/motion`
 - **Focus:** Applied cross-browser notes review covering reduced motion & gpu layers.
 
+### Landmarks, contrast & focus rings (loading & paint budget)
+
+- **Date:** 2026-11-12
+- **Area:** `html/aria`
+- **Focus:** Applied loading & paint budget review covering landmarks, contrast & focus rings.
+
