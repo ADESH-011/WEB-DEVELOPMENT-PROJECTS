@@ -200,3 +200,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `web-perf-09`
 - **Note:** Documented asset weight, script execution, DOM update batching, and rendering budget checks (pass 9).
 
+## Readable copy over dynamic media
+
+- **Date:** 2026-11-14
+- **Topic:** `contrast-scrim`
+- **Note:** Layer subtle directional linear-gradient scrims beneath hero headlines to protect contrast across bright video frames.
+
