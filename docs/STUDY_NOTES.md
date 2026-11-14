@@ -206,3 +206,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `contrast-scrim`
 - **Note:** Layer subtle directional linear-gradient scrims beneath hero headlines to protect contrast across bright video frames.
 
+## Frontend loading & runtime note #15
+
+- **Date:** 2026-11-14
+- **Topic:** `web-perf-15`
+- **Note:** Documented asset weight, script execution, DOM update batching, and rendering budget checks (pass 15).
+
