@@ -782,3 +782,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `media/video`
 - **Focus:** Applied design-token consistency review covering http 206 streaming & single decoder.
 
+### Reduced motion & GPU layers (verification checklist)
+
+- **Date:** 2026-11-18
+- **Area:** `css/motion`
+- **Focus:** Applied verification checklist review covering reduced motion & gpu layers.
+
