@@ -758,3 +758,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `media/assets`
 - **Focus:** Applied loading & paint budget review covering posters, thumbs & cache versioning.
 
+### Static hosting & path integrity (verification checklist)
+
+- **Date:** 2026-11-18
+- **Area:** `deploy/pages`
+- **Focus:** Applied verification checklist review covering static hosting & path integrity.
+
