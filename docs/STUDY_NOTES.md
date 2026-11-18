@@ -770,3 +770,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `css/grid`
 - **Focus:** Applied accessibility & link audit review covering overflow-safe css grid layouts.
 
+### 390px/1093px/1440px viewport checks (deployment reference)
+
+- **Date:** 2026-11-18
+- **Area:** `qa/responsive`
+- **Focus:** Applied deployment reference review covering 390px/1093px/1440px viewport checks.
+
