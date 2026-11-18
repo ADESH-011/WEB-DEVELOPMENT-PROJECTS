@@ -776,3 +776,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `qa/responsive`
 - **Focus:** Applied deployment reference review covering 390px/1093px/1440px viewport checks.
 
+### HTTP 206 streaming & single decoder (design-token consistency)
+
+- **Date:** 2026-11-18
+- **Area:** `media/video`
+- **Focus:** Applied design-token consistency review covering http 206 streaming & single decoder.
+
