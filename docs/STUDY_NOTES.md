@@ -764,3 +764,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `deploy/pages`
 - **Focus:** Applied verification checklist review covering static hosting & path integrity.
 
+### Overflow-safe CSS Grid layouts (accessibility & link audit)
+
+- **Date:** 2026-11-18
+- **Area:** `css/grid`
+- **Focus:** Applied accessibility & link audit review covering overflow-safe css grid layouts.
+
