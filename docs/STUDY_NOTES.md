@@ -806,3 +806,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `qa/responsive`
 - **Focus:** Applied layout review log review covering 390px/1093px/1440px viewport checks.
 
+### Fluid clamp() & tabular numerals (loading & paint budget)
+
+- **Date:** 2026-11-21
+- **Area:** `css/type`
+- **Focus:** Applied loading & paint budget review covering fluid clamp() & tabular numerals.
+
