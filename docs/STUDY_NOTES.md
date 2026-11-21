@@ -794,3 +794,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `deploy/pages`
 - **Focus:** Applied design-token consistency review covering static hosting & path integrity.
 
+### Posters, thumbs & cache versioning (key takeaways)
+
+- **Date:** 2026-11-21
+- **Area:** `media/assets`
+- **Focus:** Applied key takeaways review covering posters, thumbs & cache versioning.
+
