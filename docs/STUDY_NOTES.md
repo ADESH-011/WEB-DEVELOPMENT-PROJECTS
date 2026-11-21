@@ -788,3 +788,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `css/motion`
 - **Focus:** Applied verification checklist review covering reduced motion & gpu layers.
 
+### Static hosting & path integrity (design-token consistency)
+
+- **Date:** 2026-11-21
+- **Area:** `deploy/pages`
+- **Focus:** Applied design-token consistency review covering static hosting & path integrity.
+
