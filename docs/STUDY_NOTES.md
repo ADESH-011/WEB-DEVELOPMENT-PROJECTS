@@ -800,3 +800,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `media/assets`
 - **Focus:** Applied key takeaways review covering posters, thumbs & cache versioning.
 
+### 390px/1093px/1440px viewport checks (layout review log)
+
+- **Date:** 2026-11-21
+- **Area:** `qa/responsive`
+- **Focus:** Applied layout review log review covering 390px/1093px/1440px viewport checks.
+
