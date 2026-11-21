@@ -212,3 +212,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `web-perf-15`
 - **Note:** Documented asset weight, script execution, DOM update batching, and rendering budget checks (pass 15).
 
+## Frontend loading & runtime note #19
+
+- **Date:** 2026-11-21
+- **Topic:** `web-perf-19`
+- **Note:** Documented asset weight, script execution, DOM update batching, and rendering budget checks (pass 19).
+
