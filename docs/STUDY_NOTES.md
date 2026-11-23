@@ -218,3 +218,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `web-perf-19`
 - **Note:** Documented asset weight, script execution, DOM update batching, and rendering budget checks (pass 19).
 
+## Respecting prefers-reduced-motion
+
+- **Date:** 2026-11-23
+- **Topic:** `reduced-motion`
+- **Note:** Collapse non-essential animations and transitions inside `@media (prefers-reduced-motion: reduce)`.
+
