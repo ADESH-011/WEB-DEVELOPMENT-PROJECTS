@@ -224,3 +224,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `reduced-motion`
 - **Note:** Collapse non-essential animations and transitions inside `@media (prefers-reduced-motion: reduce)`.
 
+## Frontend loading & runtime note #16
+
+- **Date:** 2026-11-28
+- **Topic:** `web-perf-16`
+- **Note:** Documented asset weight, script execution, DOM update batching, and rendering budget checks (pass 16).
+
