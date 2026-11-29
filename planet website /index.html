@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' blob: data: https://fonts.googleapis.com https://fonts.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; media-src 'self' blob: data:; img-src 'self' blob: data: https:; font-src 'self' https://fonts.gstatic.com data:;">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Living Archive — Solar System Observatory</title>
+
+  <meta name="description" content="Editorial 4K interactive solar system archive covering the Sun, Moon, and eight planets. Designed & Architected by ADESH SRIVASTAVA.">
+  <meta name="author" content="ADESH SRIVASTAVA">
+  <meta name="theme-color" content="#050608">
+  <link rel="icon" type="image/svg+xml" href="logo.svg?v=3">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=19">
+</head>
+<body>
+
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <div id="aria-live-announcer" class="sr-only" aria-live="polite" role="status"></div>
+
+  <!-- ======================================================================
+       BOUNDED TOP OBSERVATORY BAR
+       ====================================================================== -->
+  <header class="bounded-topbar" id="observatory-header">
+    <div class="topbar-left">
+      <button type="button" class="brand-btn tab-trigger" data-tab="hero" aria-label="Observatory Overview">
+        <img src="logo.svg?v=3" alt="" class="brand-logo" width="22" height="22">
+        <span class="brand-name">Living Archive</span>
+      </button>
+      <span class="topbar-sep" aria-hidden="true"></span>
+      <span class="topbar-active-context" id="topbar-active-context">Overview</span>
+    </div>
+
+    <div class="topbar-right">
+      <nav class="topbar-modes" role="tablist" aria-label="Observatory Views">
+        <button type="button" class="mode-tab active" role="tab" aria-selected="true" data-tab="hero">Overview</button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-tab="compare">Compare</button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-tab="quiz">Quiz</button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-tab="about">About</button>
+      </nav>
+      <span class="topbar-sep" aria-hidden="true"></span>
+      <button type="button" class="tool-icon-btn" id="open-search-btn" aria-label="Search Archive (/)" title="Search Archive (/)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </button>
+      <button type="button" class="tool-icon-btn" id="video-sound-toggle" aria-label="Toggle Video Audio" title="Toggle Video Sound">
+        <svg id="icon-sound-off" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        <svg id="icon-sound-on" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="display:none;" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+      </button>
+      <button type="button" class="tool-icon-btn" id="cinema-mode-btn" aria-label="Toggle Fullscreen Cinema View (C)" title="Cinema View (C)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+      </button>
+      <button type="button" class="mobile-sidebar-toggle" id="mobile-sidebar-toggle" aria-expanded="false" aria-controls="planet-sidebar">
+        Worlds
+      </button>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       RIGHT-SIDE FLOATING PLANETARY TYPE INDEX
+       ====================================================================== -->
+  <aside class="planet-sidebar" id="planet-sidebar" aria-label="Celestial Body Index">
+    <div class="sidebar-list" id="planet-tabs-track" role="tablist" aria-orientation="vertical">
+      <button type="button" class="sidebar-planet-btn active" role="tab" aria-selected="true" data-tab="hero" style="--tab-accent:#e8c37d;">
+        <span class="sp-name">Overview</span>
+      </button>
+      <button type="button" class="sidebar-planet-btn" role="tab" aria-selected="false" data-tab="sun" style="--tab-accent:#f59e0b;">
+        <span class="sp-name">Sun</span>
+      </button>
+      <button type="button" class="sidebar-planet-btn" role="tab" aria-selected="false" data-tab="moon" style="--tab-accent:#e2e8f0;">
+        <span class="sp-name">Moon</span>
+      </button>
+      <button type="button" class="sidebar-planet-btn" role="tab" aria-selected="false" data-tab="mercury" style="--tab-accent:#94a3b8;">
+        <span class="sp-name">Mercury</span>
+      </button>
+      <button type="button" class="sidebar-planet-btn" role="tab" aria-selected="false" data-tab="venus" style="--tab-accent:#f97316;">
+        <span class="sp-name">Venus</span>
+      </button>
+      <button type="button" class="sidebar-planet-btn" role="tab" aria-selected="false" data-tab="earth" style="--tab-accent:#06b6d4;">
+        <span class="sp-name">Earth</span>
+      </button>
+      <button type="button" class="sidebar-planet-btn" role="tab" aria-selected="false" data-tab="mars" style="--tab-accent:#ef4444;">
+        <span class="sp-name">Mars</span>
+      </button>
+      <button type="button" class="sidebar-planet-btn" role="tab" aria-selected="false" data-tab="jupiter" style="--tab-accent:#d97706;">
+        <span class="sp-name">Jupiter</span>
+      </button>
+      <button type="button" class="sidebar-planet-btn" role="tab" aria-selected="false" data-tab="saturn" style="--tab-accent:#eab308;">
+        <span class="sp-name">Saturn</span>
+      </button>
+      <button type="button" class="sidebar-planet-btn" role="tab" aria-selected="false" data-tab="uranus" style="--tab-accent:#14b8a6;">
+        <span class="sp-name">Uranus</span>
+      </button>
+      <button type="button" class="sidebar-planet-btn" role="tab" aria-selected="false" data-tab="neptune" style="--tab-accent:#3b82f6;">
+        <span class="sp-name">Neptune</span>
+      </button>
+    </div>
+    <div class="sidebar-actions">
+      <button type="button" class="sidebar-cta-btn sidebar-cta-primary tab-trigger" data-tab="sun"><span>Begin Solar Tour</span> <span class="cta-arrow">&rarr;</span></button>
+      <button type="button" class="sidebar-cta-btn tab-trigger" data-tab="compare">Compare Telemetry</button>
+    </div>
+  </aside>
+
+  <div class="sidebar-mobile-scrim" id="sidebar-mobile-scrim"></div>
+  <button type="button" class="exit-cinema-pill" id="exit-cinema-pill">Exit Cinema View (C)</button>
+
+  <!-- ======================================================================
+       MAIN TABBED OBSERVATORY STAGE
+       ====================================================================== -->
+  <main id="main-content" class="observatory-main">
+
+    <!-- OVERVIEW TAB -->
+    <section class="hero-overview-panel tab-panel active" id="hero" data-chapter="hero" role="tabpanel" aria-label="Observatory Overview">
+      <div class="hero-section">
+        <div class="hero-video-wrap">
+          <video
+            class="hero-video"
+            id="hero-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+            poster="videos/mars_3d_cinema.jpg"
+          >
+            <source src="videos/hero.mp4" type="video/mp4">
+          </video>
+          <div class="hero-scrim"></div>
+        </div>
+
+        <div class="hero-layout">
+          <div class="hero-content">
+            <div class="hero-meta-line" id="hero-jd-badge">Solar System Observatory</div>
+            <h1 class="hero-title">The Living Archive</h1>
+            <p class="hero-tagline">
+              An editorial chronicle of Sol, Luna, and every world in our planetary neighborhood — presented in native 4K motion.
+            </p>
+          </div>
+
+          <!-- Bottom Planetary Dock -->
+          <div class="hero-filmstrip-wrap" aria-label="Celestial Body Directory">
+            <div class="filmstrip-header">
+              <span class="filmstrip-kicker">The Ten Worlds</span>
+              <span class="filmstrip-live-brief" id="filmstrip-active-brief">Select a world to enter its observatory</span>
+            </div>
+            <div class="hero-worlds-strip" id="hero-worlds-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCROLLABLE SOLAR SYSTEM FIELD GUIDE (NASA & Wikipedia Verified Reference) -->
+      <div class="landing-archive-brief" id="solar-system-brief" aria-label="Solar System Observatory Field Guide">
+        <div class="landing-container">
+          <!-- Band 1: Architecture & Formation -->
+          <section class="landing-band">
+            <header class="landing-band-header">
+              <div class="about-kicker">System Architecture &middot; NASA &amp; IAU Reference</div>
+              <h2 class="landing-band-title">Four Billion Years in the Orion Arm</h2>
+            </header>
+
+            <div class="landing-two-col">
+              <p>Roughly 4.568 billion years ago, a rotating molecular cloud of hydrogen, helium, and stellar dust collapsed under self-gravity. Over 99.86% of that material ignited into the Sun—a yellow dwarf (G2V) star fusing 600 million metric tons of hydrogen every second inside the Milky Way&rsquo;s Orion Spur (~26,670 light-years from Sagittarius A*).</p>
+              <p>Inside the hotter inner nebula, only iron and rocky silicates survived near Sol, forging Mercury, Venus, Earth, and Mars. Past the ~2.7 AU frost line, abundant water, ammonia, and methane ices allowed protoplanetary cores to capture massive hydrogen–helium envelopes—birthing Jupiter, Saturn, Uranus, and Neptune, which together hold over 99% of all non-solar planetary mass.</p>
+            </div>
+
+            <div class="system-metrics-strip">
+              <div class="sys-metric-cell">
+                <span class="sys-metric-val">4.568 Billion Yrs</span>
+                <span class="sys-metric-key">Nebular Collapse Age</span>
+              </div>
+              <div class="sys-metric-cell">
+                <span class="sys-metric-val">99.86%</span>
+                <span class="sys-metric-key">Solar System Mass in Sol</span>
+              </div>
+              <div class="sys-metric-cell">
+                <span class="sys-metric-val">~230 Million Yrs</span>
+                <span class="sys-metric-key">Galactic Orbit at 220 km/s</span>
+              </div>
+              <div class="sys-metric-cell">
+                <span class="sys-metric-val">~121 AU</span>
+                <span class="sys-metric-key">Heliopause Interstellar Edge</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Band 2: Four Domains of the Heliosphere -->
+          <section class="landing-band">
+            <header class="landing-band-header">
+              <div class="about-kicker">Cosmic Geography</div>
+              <h2 class="landing-band-title">Domains of the Solar System</h2>
+            </header>
+
+            <div class="domains-grid">
+              <article class="domain-card">
+                <span class="domain-range">0.39 &ndash; 1.52 AU</span>
+                <h3>Inner Rocky Worlds</h3>
+                <p>Mercury, Venus, Earth, and Mars share metallic iron–nickel cores and dense silicate mantles. Only Earth maintains liquid surface oceans and active plate tectonics; Venus sits sealed beneath a 92-bar supercritical CO<sub>2</sub> furnace, while Mars preserves dry lakebeds and 21.9-km Olympus Mons.</p>
+              </article>
+
+              <article class="domain-card">
+                <span class="domain-range">2.1 &ndash; 3.3 AU</span>
+                <h3>Main Asteroid Belt</h3>
+                <p>Positioned between Mars and Jupiter, gravitational resonances halted planet accretion—leaving millions of rocky C-type carbonaceous, S-type silicate, and M-type metallic fragments anchored by Ceres (~940 km), the innermost recognized dwarf planet.</p>
+              </article>
+
+              <article class="domain-card">
+                <span class="domain-range">5.20 &ndash; 30.05 AU</span>
+                <h3>Gas &amp; Ice Giants</h3>
+                <p>Jupiter and Saturn dominate with liquid metallic hydrogen mantles, complex icy ring disks, and hundreds of satellites. Farther out, Uranus and Neptune hold supercritical water–ammonia–methane interior fluids alongside candidate subsurface-ocean moons Europa, Ganymede, Enceladus, and Titan.</p>
+              </article>
+
+              <article class="domain-card">
+                <span class="domain-range">30 &ndash; 100,000 AU</span>
+                <h3>Kuiper Belt &amp; Oort Cloud</h3>
+                <p>Past Neptune lies the icy Kuiper Belt—home to Pluto, Eris, Haumea, and Makemake—beyond which Voyager 1 and 2 crossed the heliopause into interstellar space (~121 AU). Enclosing everything is the spherical Oort Cloud reservoir of long-period comets.</p>
+              </article>
+            </div>
+          </section>
+
+          <!-- Band 3: Complete World Field Notes -->
+          <section class="landing-band">
+            <header class="landing-band-header">
+              <div class="about-kicker">Encyclopedic Field Guide</div>
+              <h2 class="landing-band-title">Inside Every World</h2>
+            </header>
+            <div class="overview-briefs-grid" id="overview-world-briefs"></div>
+          </section>
+
+          <!-- Band 4: Humanity's Active Exploration Frontier -->
+          <section class="landing-band">
+            <header class="landing-band-header">
+              <div class="about-kicker">Spacecraft Reconnaissance</div>
+              <h2 class="landing-band-title">Humanity&rsquo;s Active Frontier</h2>
+            </header>
+
+            <div class="frontier-list">
+              <article class="frontier-row">
+                <span class="frontier-year">Dec 2024</span>
+                <div class="frontier-body">
+                  <h4>Parker Solar Probe (NASA)</h4>
+                  <p>Completed its closest perihelion just 6.2 million km above the solar surface at ~687,000 km/h—sampling solar corona plasma directly.</p>
+                </div>
+              </article>
+              <article class="frontier-row">
+                <span class="frontier-year">2023 &ndash; 2024</span>
+                <div class="frontier-body">
+                  <h4>Chandrayaan-3 (ISRO) &amp; Chang&rsquo;e 6 (CNSA)</h4>
+                  <p>Analyzed south-polar sulfur chemistry near Shiv Shakti Point and achieved humanity&rsquo;s first robotic sample return from the lunar far side.</p>
+                </div>
+              </article>
+              <article class="frontier-row">
+                <span class="frontier-year">Oct 2024 &ndash; 2030</span>
+                <div class="frontier-body">
+                  <h4>Europa Clipper (NASA) &amp; JUICE (ESA)</h4>
+                  <p>Twin flagship ocean-world expeditions cruising toward Jupiter to map subsurface saltwater oceans beneath Europa, Ganymede, and Callisto.</p>
+                </div>
+              </article>
+              <article class="frontier-row">
+                <span class="frontier-year">2012 &ndash; Present</span>
+                <div class="frontier-body">
+                  <h4>Voyager 1, Voyager 2 &amp; James Webb Telescope</h4>
+                  <p>Both Voyager craft operate beyond the heliopause (>136&ndash;163 AU) in interstellar plasma while JWST images Uranus, Neptune rings, and distant exoplanets from L2.</p>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- CREATOR INTRO & VISION (Below Field Guide) -->
+      <div class="about-creator-section" id="about-creator" aria-label="About the Creator and Vision">
+        <div class="about-container">
+          <header class="about-header">
+            <div class="about-kicker">Behind the Archive</div>
+            <h2 class="about-author-title">ADESH SRIVASTAVA</h2>
+          </header>
+
+          <div class="about-columns">
+            <article class="about-col">
+              <h3 class="about-col-heading">About Me</h3>
+              <p>Computer Science student from Delhi NCR. I'm focused on AI and building toward agentic AI systems.</p>
+              <p>I like turning what I learn into real, shipped projects, like this site, a RAG-with-citations project, and a voice AI co-pilot.</p>
+            </article>
+
+            <article class="about-col">
+              <h3 class="about-col-heading">Vision for The Living Archive</h3>
+              <p>Most space websites feel like textbooks: dense, flat, and forgettable. I wanted to build something that feels like standing inside an observatory. Every world gets its own story, its own data, and its own motion.</p>
+              <p>It's built for everyone: a ten-year-old can play the quiz and a curious adult can dive into the telemetry.</p>
+            </article>
+          </div>
+
+          <div class="about-closing-band">
+            <p class="about-closing-note">This is only the first chapter. I&rsquo;ll keep growing the archive, one world at a time.</p>
+            <div class="social-badges-row">
+              <a href="https://www.linkedin.com/in/adesh-srivastava-706278411?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="social-badge badge-linkedin" aria-label="LinkedIn profile of Adesh Srivastava">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                <span>LinkedIn</span>
+              </a>
+              <a href="https://github.com/ADESH-011" target="_blank" rel="noopener noreferrer" class="social-badge badge-github" aria-label="GitHub profile ADESH-011">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                <span>GitHub &middot; ADESH-011</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANET TABS CONTAINER -->
+    <div id="chapters-container">
+      <noscript>
+        <div style="padding:6rem 2rem;text-align:center;color:#fff;">
+          <h2>JavaScript Required</h2>
+          <p>Enable JavaScript to browse the interactive planetary tabs.</p>
+        </div>
+      </noscript>
+    </div>
+
+    <!-- COMPARE TAB -->
+    <section class="compare-chapter tab-panel" id="compare" data-chapter="compare" role="tabpanel" aria-label="Compare Observatory" hidden>
+      <div class="editorial-container">
+        <header class="section-header-bar">
+          <div>
+            <div class="mono-kicker">World Comparison</div>
+            <h2 class="section-display-title">Planetary Scale</h2>
+            <p class="section-lead">Set any two worlds alongside one another to compare gravity, scale, orbit, and solar distance.</p>
+          </div>
+        </header>
+
+        <div class="subtab-bar" role="tablist" aria-label="Comparison Lab Views">
+          <button type="button" class="subtab-btn active" role="tab" aria-selected="true" data-lab="versus">Side by Side</button>
+          <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-lab="matrices">World Index</button>
+          <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-lab="moons">Moons &amp; Dwarfs</button>
+          <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-lab="exoplanets">Exoplanets</button>
+        </div>
+
+        <div id="compare-lab-stage"></div>
+      </div>
+    </section>
+
+    <!-- QUIZ TAB -->
+    <section class="quiz-chapter tab-panel" id="quiz" data-chapter="quiz" role="tabpanel" aria-label="Odyssey Quiz" hidden>
+      <div class="editorial-container quiz-narrow">
+        <header class="quiz-header">
+          <div class="mono-kicker">Assessment • 12 Questions</div>
+          <h2 class="section-display-title">Solar System Quiz</h2>
+          <p class="section-lead">Keys 1–4 select an option, Enter advances to the next inquiry.</p>
+
+          <div class="subtab-bar quiz-mode-bar" role="tablist" aria-label="Quiz difficulty mode">
+            <button type="button" class="subtab-btn active" id="btn-mode-kids" role="tab" aria-selected="true" data-mode="kids">Explorer (Kids)</button>
+            <button type="button" class="subtab-btn" id="btn-mode-adults" role="tab" aria-selected="false" data-mode="adults">Astrophysicist (Adults)</button>
+          </div>
+        </header>
+
+        <div class="quiz-frame" id="quiz-question-card" role="region" aria-live="polite">
+          <div class="quiz-hud-bar">
+            <div class="hud-pair">
+              <span id="quiz-question-counter">1 / 12</span>
+              <span class="hud-sep">&bull;</span>
+              <span id="streak-badge">Streak 0</span>
+            </div>
+
+            <div class="timer-readout">
+              <svg class="timer-svg" viewBox="0 0 40 40" aria-hidden="true">
+                <circle class="timer-track" cx="20" cy="20" r="17.5"></circle>
+                <circle class="timer-fill" id="timer-fill" cx="20" cy="20" r="17.5"></circle>
+              </svg>
+              <span id="timer-number">20</span>
+            </div>
+
+            <div class="hud-pair">
+              <span id="best-score-display">Best 0</span>
+              <span class="hud-sep">&bull;</span>
+              <strong id="quiz-score-counter">Score 0</strong>
+            </div>
+          </div>
+
+          <h3 class="quiz-question-text" id="quiz-question-text">Loading...</h3>
+          <div class="quiz-options-grid" id="quiz-options-grid"></div>
+
+          <div class="quiz-feedback-box" id="quiz-feedback-box">
+            <div class="feedback-status" id="feedback-status">Correct</div>
+            <div class="feedback-text" id="feedback-text"></div>
+          </div>
+
+          <button type="button" class="btn-solid quiz-next-btn" id="quiz-next-btn">Next Question &rarr;</button>
+        </div>
+
+        <div class="quiz-frame quiz-results-frame" id="quiz-results-card" role="region" aria-label="Quiz Score">
+          <div class="mono-kicker">Assessment Complete</div>
+          <div class="results-score-big" id="results-score-display">12 / 12</div>
+          <h3 class="results-title" id="results-title">Galactic Master</h3>
+          <p class="results-message" id="results-message"></p>
+          <div class="results-actions">
+            <button type="button" class="btn-solid" id="quiz-restart-btn">Restart Quiz</button>
+            <button type="button" class="btn-outline tab-trigger" data-tab="compare">Inspect Compare Lab</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Search Command Modal -->
+  <div class="search-modal-backdrop" id="search-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Search Archive">
+    <div class="search-modal-card">
+      <div class="search-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="archive-search-input" placeholder="Search planets, moons, missions, phenomena..." autocomplete="off">
+        <button type="button" class="close-search-btn" id="close-search-btn">ESC</button>
+      </div>
+      <div class="search-results-list" id="search-results-list"></div>
+    </div>
+  </div>
+
+  <!-- End Credits Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-credits-block">
+        <p class="footer-credit">
+          The Living Archive &mdash; Conceived, Designed &amp; Engineered by <strong>ADESH SRIVASTAVA</strong>
+        </p>
+        <p class="footer-tagline-note">
+          Computer Science student from Delhi NCR focused on AI &amp; agentic systems. This is only the first chapter &mdash; growing the archive, one world at a time.
+        </p>
+      </div>
+      <div class="footer-right">
+        <a href="https://www.linkedin.com/in/adesh-srivastava-706278411?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="social-badge badge-linkedin badge-sm" aria-label="LinkedIn profile of Adesh Srivastava">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          <span>LinkedIn</span>
+        </a>
+        <a href="https://github.com/ADESH-011" target="_blank" rel="noopener noreferrer" class="social-badge badge-github badge-sm" aria-label="GitHub profile ADESH-011">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button type="button" class="footer-link tab-trigger" data-tab="about">About</button>
+        <button type="button" class="btn-top" id="back-to-top-btn">Back to top &uarr;</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <!-- Archive Data & Engine -->
+  <script src="data/planets.js"></script>
+  <script src="data/quiz.js"></script>
+  <script src="script.js?v=15"></script>
+</body>
+</html>
