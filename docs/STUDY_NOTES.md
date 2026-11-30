@@ -818,3 +818,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `qa/responsive`
 - **Focus:** Applied debugging notes review covering 390px/1093px/1440px viewport checks.
 
+### Landmarks, contrast & focus rings (deployment reference)
+
+- **Date:** 2026-11-30
+- **Area:** `html/aria`
+- **Focus:** Applied deployment reference review covering landmarks, contrast & focus rings.
+
