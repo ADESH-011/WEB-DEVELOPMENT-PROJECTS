@@ -824,3 +824,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `html/aria`
 - **Focus:** Applied deployment reference review covering landmarks, contrast & focus rings.
 
+### Overflow-safe CSS Grid layouts (debugging notes)
+
+- **Date:** 2026-11-30
+- **Area:** `css/grid`
+- **Focus:** Applied debugging notes review covering overflow-safe css grid layouts.
+
