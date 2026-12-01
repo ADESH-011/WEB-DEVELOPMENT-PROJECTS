@@ -830,3 +830,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `css/grid`
 - **Focus:** Applied debugging notes review covering overflow-safe css grid layouts.
 
+### Canonical, OG & JSON-LD metadata (verification checklist)
+
+- **Date:** 2026-12-01
+- **Area:** `html/seo`
+- **Focus:** Applied verification checklist review covering canonical, og & json-ld metadata.
+
