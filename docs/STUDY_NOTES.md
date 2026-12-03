@@ -236,3 +236,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `web-perf-18`
 - **Note:** Documented asset weight, script execution, DOM update batching, and rendering budget checks (pass 18).
 
+## Chunked HTTP 206 streaming for MP4
+
+- **Date:** 2026-12-03
+- **Topic:** `http-range-206`
+- **Note:** Serve open-ended `Range` headers in bounded chunks and destroy streams on `res.close` to prevent stalled seeks.
+
