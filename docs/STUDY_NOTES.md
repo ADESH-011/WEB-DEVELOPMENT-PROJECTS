@@ -242,3 +242,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `http-range-206`
 - **Note:** Serve open-ended `Range` headers in bounded chunks and destroy streams on `res.close` to prevent stalled seeks.
 
+## UI & responsive check note #1
+
+- **Date:** 2026-12-03
+- **Topic:** `ui-audit-01`
+- **Note:** Logged layout, typography, spacing, and contrast refinement checks for responsive web interfaces (audit pass 1).
+
