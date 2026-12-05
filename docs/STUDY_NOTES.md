@@ -248,3 +248,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `ui-audit-01`
 - **Note:** Logged layout, typography, spacing, and contrast refinement checks for responsive web interfaces (audit pass 1).
 
+## Sticky positioning with overflow-x: clip
+
+- **Date:** 2026-12-05
+- **Topic:** `overflow-clip`
+- **Note:** Prefer `overflow-x: clip` on `body` instead of `hidden` so `position: sticky` sidebars remain functional.
+
