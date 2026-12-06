@@ -254,3 +254,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `overflow-clip`
 - **Note:** Prefer `overflow-x: clip` on `body` instead of `hidden` so `position: sticky` sidebars remain functional.
 
+## Frontend loading & runtime note #14
+
+- **Date:** 2026-12-06
+- **Topic:** `web-perf-14`
+- **Note:** Documented asset weight, script execution, DOM update batching, and rendering budget checks (pass 14).
+
