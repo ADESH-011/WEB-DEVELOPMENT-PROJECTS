@@ -266,3 +266,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `aria-live`
 - **Note:** Update an `aria-live='polite'` status region when switching single-page tabs or search result counts.
 
+## Handling static-host file caps
+
+- **Date:** 2026-12-11
+- **Topic:** `cdn-media-limits`
+- **Note:** Keep individual files below host limits (25 MiB Cloudflare Pages, 100 MB Git/Vercel Hobby) or offload heavy video to object storage.
+
