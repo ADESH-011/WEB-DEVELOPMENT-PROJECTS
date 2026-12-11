@@ -260,3 +260,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `web-perf-14`
 - **Note:** Documented asset weight, script execution, DOM update batching, and rendering budget checks (pass 14).
 
+## Polite announcements for tab changes
+
+- **Date:** 2026-12-11
+- **Topic:** `aria-live`
+- **Note:** Update an `aria-live='polite'` status region when switching single-page tabs or search result counts.
+
