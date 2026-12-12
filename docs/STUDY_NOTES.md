@@ -272,3 +272,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `cdn-media-limits`
 - **Note:** Keep individual files below host limits (25 MiB Cloudflare Pages, 100 MB Git/Vercel Hobby) or offload heavy video to object storage.
 
+## Lightweight thumbnails vs full media
+
+- **Date:** 2026-12-12
+- **Topic:** `lazy-thumbs`
+- **Note:** Use small compressed thumbnails inside card strips and load full-resolution streams only on the active view.
+
