@@ -854,3 +854,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `deploy/pages`
 - **Focus:** Applied cross-browser notes review covering static hosting & path integrity.
 
+### Posters, thumbs & cache versioning (accessibility & link audit)
+
+- **Date:** 2026-12-14
+- **Area:** `media/assets`
+- **Focus:** Applied accessibility & link audit review covering posters, thumbs & cache versioning.
+
