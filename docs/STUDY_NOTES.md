@@ -284,3 +284,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `dual-stack-local`
 - **Note:** Bind local dev servers to both `127.0.0.1` and `::1` so macOS `localhost` and `127.0.0.1` resolve cleanly.
 
+## Absolute URLs for OpenGraph previews
+
+- **Date:** 2026-12-14
+- **Topic:** `og-cards`
+- **Note:** Use full `https://` URLs in `og:image`, `og:url`, and `twitter:image` so social crawlers render link cards cleanly.
+
