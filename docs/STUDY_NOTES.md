@@ -842,3 +842,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `deploy/pages`
 - **Focus:** Applied deployment reference review covering static hosting & path integrity.
 
+### Canonical, OG & JSON-LD metadata (debugging notes)
+
+- **Date:** 2026-12-14
+- **Area:** `html/seo`
+- **Focus:** Applied debugging notes review covering canonical, og & json-ld metadata.
+
