@@ -278,3 +278,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `lazy-thumbs`
 - **Note:** Use small compressed thumbnails inside card strips and load full-resolution streams only on the active view.
 
+## Dual-stack localhost preview servers
+
+- **Date:** 2026-12-14
+- **Topic:** `dual-stack-local`
+- **Note:** Bind local dev servers to both `127.0.0.1` and `::1` so macOS `localhost` and `127.0.0.1` resolve cleanly.
+
