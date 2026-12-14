@@ -860,3 +860,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `media/assets`
 - **Focus:** Applied accessibility & link audit review covering posters, thumbs & cache versioning.
 
+### Posters, thumbs & cache versioning (deployment reference)
+
+- **Date:** 2026-12-14
+- **Area:** `media/assets`
+- **Focus:** Applied deployment reference review covering posters, thumbs & cache versioning.
+
