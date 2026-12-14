@@ -290,3 +290,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `og-cards`
 - **Note:** Use full `https://` URLs in `og:image`, `og:url`, and `twitter:image` so social crawlers render link cards cleanly.
 
+## Frontend loading & runtime note #6
+
+- **Date:** 2026-12-14
+- **Topic:** `web-perf-06`
+- **Note:** Documented asset weight, script execution, DOM update batching, and rendering budget checks (pass 6).
+
