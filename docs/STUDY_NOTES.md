@@ -836,3 +836,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `html/seo`
 - **Focus:** Applied verification checklist review covering canonical, og & json-ld metadata.
 
+### Static hosting & path integrity (deployment reference)
+
+- **Date:** 2026-12-14
+- **Area:** `deploy/pages`
+- **Focus:** Applied deployment reference review covering static hosting & path integrity.
+
