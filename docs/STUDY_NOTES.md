@@ -302,3 +302,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `tabular-nums`
 - **Note:** Apply `font-variant-numeric: tabular-nums` to telemetry readouts, timers, and comparison tables to prevent jitter.
 
+## Web streaming with faststart moov atoms
+
+- **Date:** 2026-12-15
+- **Topic:** `faststart-moov`
+- **Note:** Keep MP4 `moov` metadata before `mdat` and provide crisp `.jpg` posters so first frames render instantly.
+
