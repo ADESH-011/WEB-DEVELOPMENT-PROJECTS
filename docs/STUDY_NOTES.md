@@ -296,3 +296,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `web-perf-06`
 - **Note:** Documented asset weight, script execution, DOM update batching, and rendering budget checks (pass 6).
 
+## Aligning numeric columns with tabular-nums
+
+- **Date:** 2026-12-15
+- **Topic:** `tabular-nums`
+- **Note:** Apply `font-variant-numeric: tabular-nums` to telemetry readouts, timers, and comparison tables to prevent jitter.
+
