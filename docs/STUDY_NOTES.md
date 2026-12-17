@@ -308,3 +308,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `faststart-moov`
 - **Note:** Keep MP4 `moov` metadata before `mdat` and provide crisp `.jpg` posters so first frames render instantly.
 
+## Auditing case-sensitive asset paths
+
+- **Date:** 2026-12-17
+- **Topic:** `case-sensitive`
+- **Note:** Check exact filename casing locally on macOS so Linux static hosts never hit 404 errors on deployment.
+
