@@ -314,3 +314,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `case-sensitive`
 - **Note:** Check exact filename casing locally on macOS so Linux static hosts never hit 404 errors on deployment.
 
+## UI & responsive check note #7
+
+- **Date:** 2026-12-21
+- **Topic:** `ui-audit-07`
+- **Note:** Logged layout, typography, spacing, and contrast refinement checks for responsive web interfaces (audit pass 7).
+
