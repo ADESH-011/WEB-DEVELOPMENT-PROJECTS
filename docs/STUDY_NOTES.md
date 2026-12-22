@@ -890,3 +890,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `media/assets`
 - **Focus:** Applied implementation notes review covering posters, thumbs & cache versioning.
 
+### HTTP 206 streaming & single decoder (accessibility & link audit)
+
+- **Date:** 2026-12-22
+- **Area:** `media/video`
+- **Focus:** Applied accessibility & link audit review covering http 206 streaming & single decoder.
+
