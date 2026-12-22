@@ -872,3 +872,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `deploy/pages`
 - **Focus:** Applied layout review log review covering static hosting & path integrity.
 
+### Overflow-safe CSS Grid layouts (design-token consistency)
+
+- **Date:** 2026-12-22
+- **Area:** `css/grid`
+- **Focus:** Applied design-token consistency review covering overflow-safe css grid layouts.
+
