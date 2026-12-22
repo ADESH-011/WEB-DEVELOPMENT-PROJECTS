@@ -878,3 +878,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `css/grid`
 - **Focus:** Applied design-token consistency review covering overflow-safe css grid layouts.
 
+### Reduced motion & GPU layers (debugging notes)
+
+- **Date:** 2026-12-22
+- **Area:** `css/motion`
+- **Focus:** Applied debugging notes review covering reduced motion & gpu layers.
+
