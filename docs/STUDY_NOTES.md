@@ -866,3 +866,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `media/assets`
 - **Focus:** Applied deployment reference review covering posters, thumbs & cache versioning.
 
+### Static hosting & path integrity (layout review log)
+
+- **Date:** 2026-12-22
+- **Area:** `deploy/pages`
+- **Focus:** Applied layout review log review covering static hosting & path integrity.
+
