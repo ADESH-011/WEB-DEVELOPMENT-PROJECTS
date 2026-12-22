@@ -896,3 +896,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `media/video`
 - **Focus:** Applied accessibility & link audit review covering http 206 streaming & single decoder.
 
+### Overflow-safe CSS Grid layouts (key takeaways)
+
+- **Date:** 2026-12-22
+- **Area:** `css/grid`
+- **Focus:** Applied key takeaways review covering overflow-safe css grid layouts.
+
