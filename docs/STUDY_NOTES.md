@@ -884,3 +884,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `css/motion`
 - **Focus:** Applied debugging notes review covering reduced motion & gpu layers.
 
+### Posters, thumbs & cache versioning (implementation notes)
+
+- **Date:** 2026-12-22
+- **Area:** `media/assets`
+- **Focus:** Applied implementation notes review covering posters, thumbs & cache versioning.
+
