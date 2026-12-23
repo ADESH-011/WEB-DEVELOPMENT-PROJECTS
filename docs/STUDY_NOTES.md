@@ -320,3 +320,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `ui-audit-07`
 - **Note:** Logged layout, typography, spacing, and contrast refinement checks for responsive web interfaces (audit pass 7).
 
+## UI & responsive check note #12
+
+- **Date:** 2026-12-23
+- **Topic:** `ui-audit-12`
+- **Note:** Logged layout, typography, spacing, and contrast refinement checks for responsive web interfaces (audit pass 12).
+
