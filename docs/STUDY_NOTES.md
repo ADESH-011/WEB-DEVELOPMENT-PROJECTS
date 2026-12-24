@@ -332,3 +332,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `ui-audit-03`
 - **Note:** Logged layout, typography, spacing, and contrast refinement checks for responsive web interfaces (audit pass 3).
 
+## Frontend loading & runtime note #11
+
+- **Date:** 2026-12-24
+- **Topic:** `web-perf-11`
+- **Note:** Documented asset weight, script execution, DOM update batching, and rendering budget checks (pass 11).
+
