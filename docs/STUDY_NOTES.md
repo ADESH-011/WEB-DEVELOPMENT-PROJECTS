@@ -914,3 +914,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Area:** `html/aria`
 - **Focus:** Applied layout review log review covering landmarks, contrast & focus rings.
 
+### Canonical, OG & JSON-LD metadata (layout review log)
+
+- **Date:** 2026-12-26
+- **Area:** `html/seo`
+- **Focus:** Applied layout review log review covering canonical, og & json-ld metadata.
+
