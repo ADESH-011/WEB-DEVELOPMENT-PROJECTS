@@ -350,3 +350,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `cache-busting`
 - **Note:** Bump `?v=N` query params on static CSS/JS edits when hosts serve long-lived asset caches.
 
+## Hardening external links
+
+- **Date:** 2026-12-28
+- **Topic:** `rel-noopener`
+- **Note:** Include `rel='noopener noreferrer'` on every `target='_blank'` anchor for security and privacy.
+
