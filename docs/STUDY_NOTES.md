@@ -356,3 +356,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `rel-noopener`
 - **Note:** Include `rel='noopener noreferrer'` on every `target='_blank'` anchor for security and privacy.
 
+## Frontend loading & runtime note #17
+
+- **Date:** 2026-12-28
+- **Topic:** `web-perf-17`
+- **Note:** Documented asset weight, script execution, DOM update batching, and rendering budget checks (pass 17).
+
