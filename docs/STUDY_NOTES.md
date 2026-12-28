@@ -368,3 +368,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `relative-paths`
 - **Note:** Avoid leading `/` asset paths so static sites work identically at `/`, `/repo/`, and localhost.
 
+## UI & responsive check note #16
+
+- **Date:** 2026-12-28
+- **Topic:** `ui-audit-16`
+- **Note:** Logged layout, typography, spacing, and contrast refinement checks for responsive web interfaces (audit pass 16).
+
