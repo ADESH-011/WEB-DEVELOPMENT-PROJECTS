@@ -362,3 +362,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `web-perf-17`
 - **Note:** Documented asset weight, script execution, DOM update batching, and rendering budget checks (pass 17).
 
+## Relative URLs for subpath hosting
+
+- **Date:** 2026-12-28
+- **Topic:** `relative-paths`
+- **Note:** Avoid leading `/` asset paths so static sites work identically at `/`, `/repo/`, and localhost.
+
