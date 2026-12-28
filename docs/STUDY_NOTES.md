@@ -344,3 +344,9 @@ Incremental notes on semantic HTML, CSS layout, media streaming, accessibility, 
 - **Topic:** `web-perf-13`
 - **Note:** Documented asset weight, script execution, DOM update batching, and rendering budget checks (pass 13).
 
+## Explicit versioned asset queries
+
+- **Date:** 2026-12-28
+- **Topic:** `cache-busting`
+- **Note:** Bump `?v=N` query params on static CSS/JS edits when hosts serve long-lived asset caches.
+
