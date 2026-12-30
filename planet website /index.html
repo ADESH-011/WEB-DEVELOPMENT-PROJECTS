@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
 
@@ -119,15 +119,15 @@
           <video
             class="hero-video"
             id="hero-video"
+            data-src="videos/hero.mp4"
+            src="videos/hero.mp4"
             autoplay
             muted
             loop
             playsinline
             preload="auto"
             poster="videos/mars_3d_cinema.jpg"
-          >
-            <source src="videos/hero.mp4" type="video/mp4">
-          </video>
+          ></video>
           <div class="hero-scrim"></div>
         </div>
 
@@ -334,7 +334,8 @@
           <button type="button" class="subtab-btn active" role="tab" aria-selected="true" data-lab="versus">Side by Side</button>
           <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-lab="matrices">World Index</button>
           <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-lab="moons">Moons &amp; Dwarfs</button>
-          <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-lab="exoplanets">Exoplanets</button>
+          <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-lab="exoplanets">Exoplanets &amp; Boundary</button>
+          <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-lab="transit">Transit &amp; Signals</button>
         </div>
 
         <div id="compare-lab-stage"></div>
@@ -382,7 +383,10 @@
           <div class="quiz-options-grid" id="quiz-options-grid"></div>
 
           <div class="quiz-feedback-box" id="quiz-feedback-box">
-            <div class="feedback-status" id="feedback-status">Correct</div>
+            <div class="feedback-header-row">
+              <div class="feedback-status" id="feedback-status">Correct</div>
+              <button type="button" class="quiz-feedback-link" id="quiz-planet-jump-btn" hidden></button>
+            </div>
             <div class="feedback-text" id="feedback-text"></div>
           </div>
 
@@ -449,6 +453,6 @@
   <!-- Archive Data & Engine -->
   <script src="data/planets.js"></script>
   <script src="data/quiz.js"></script>
-  <script src="script.js?v=15"></script>
+  <script src="script.js?v=17"></script>
 </body>
 </html>

@@ -37,6 +37,7 @@
     vsLeft: 'earth',
     vsRight: 'jupiter',
     activeLabView: 'versus',
+    ephemerisTimer: null,
   };
 
   /* ============================================================================
@@ -99,25 +100,73 @@
     syncActiveVideoPlayback(state.activeTab);
   }
 
+  function ensureVideoPlaying(video) {
+    if (!video || video.dataset.activeVideo !== '1') return;
+    video.muted = !state.isSoundOn;
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        if (video.dataset.activeVideo !== '1') return;
+        video.muted = true;
+        video.play().catch(() => {});
+      });
+    }
+  }
+
+  function bindVideoLifecycle(video) {
+    if (!video || video.dataset.lifecycleBound === '1') return;
+    video.dataset.lifecycleBound = '1';
+    ['loadeddata', 'canplay'].forEach((evt) => {
+      video.addEventListener(evt, () => {
+        if (video.dataset.activeVideo === '1' && video.paused) {
+          ensureVideoPlaying(video);
+        }
+      });
+    });
+    video.addEventListener('ended', () => {
+      if (video.dataset.activeVideo === '1') {
+        video.currentTime = 0;
+        ensureVideoPlaying(video);
+      }
+    });
+    video.addEventListener('stalled', () => {
+      if (video.dataset.activeVideo === '1' && video.paused) {
+        ensureVideoPlaying(video);
+      }
+    });
+  }
+
   function syncActiveVideoPlayback(activeId) {
+    const activeVideos = [];
     document.querySelectorAll('video').forEach((video) => {
+      bindVideoLifecycle(video);
       const panel = video.closest('.tab-panel');
-      const isMatch = panel && panel.id === activeId;
+      const isTransit = video.classList.contains('transit-video');
+      const isMatch = Boolean(panel && panel.id === activeId && (!isTransit || state.activeLabView === 'transit'));
 
       if (isMatch) {
-        if (video.dataset.src && video.getAttribute('src') !== video.dataset.src) {
-          video.setAttribute('src', video.dataset.src);
+        activeVideos.push(video);
+      } else {
+        video.dataset.activeVideo = '0';
+        if (!video.paused) video.pause();
+        if (video.dataset.src && video.hasAttribute('src')) {
+          video.preload = 'none';
+          video.removeAttribute('src');
           video.load();
         }
-        video.muted = !state.isSoundOn;
-        video.play().catch(() => {
-          // Graceful fallback if browser blocks unmuted autoplay before gesture
-          video.muted = true;
-          video.play().catch(() => {});
-        });
-      } else {
-        if (!video.paused) video.pause();
       }
+    });
+
+    activeVideos.forEach((video) => {
+      video.dataset.activeVideo = '1';
+      video.autoplay = true;
+      video.preload = 'auto';
+      video.muted = !state.isSoundOn;
+      if (video.dataset.src && video.getAttribute('src') !== video.dataset.src) {
+        video.setAttribute('src', video.dataset.src);
+        video.load();
+      }
+      ensureVideoPlaying(video);
     });
   }
 
@@ -178,6 +227,25 @@
     el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
+  function scrollToElementById(elId) {
+    if (!elId) return;
+    requestAnimationFrame(() => {
+      document.getElementById(elId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  function applyTabSubOptions(targetId, options) {
+    if (targetId === 'compare' && options.compareLab) {
+      renderCompareLabView(options.compareLab);
+    }
+    if (targetId === 'quiz' && options.quizMode) {
+      window.__quizStartMode?.(options.quizMode);
+    }
+    if (options.scrollTargetId) {
+      scrollToElementById(options.scrollTargetId);
+    }
+  }
+
   function switchTab(targetId, options = {}) {
     if (targetId === 'about') {
       closeMobileDrawer();
@@ -200,7 +268,8 @@
       if (history.replaceState && window.location.hash !== `#${targetId}`) {
         history.replaceState(null, '', `#${targetId}`);
       }
-      if (!options.skipScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+      applyTabSubOptions(targetId, options);
+      if (!options.skipScroll && !options.scrollTargetId) window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
 
@@ -249,14 +318,15 @@
       document.title = 'The Living Archive — Solar System Observatory';
     }
 
-    // 4. Switch active 4K video & reset scroll cleanly
+    // 4. Switch active 4K video & apply sub-view options
+    applyTabSubOptions(targetId, options);
     syncActiveVideoPlayback(targetId);
-    if (!options.skipScroll) {
+    if (!options.skipScroll && !options.scrollTargetId) {
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
     updateSidebarScrollVisibility();
     const progress = document.getElementById('scroll-progress');
-    if (progress && !options.skipScroll) progress.style.width = '0%';
+    if (progress && !options.skipScroll && !options.scrollTargetId) progress.style.width = '0%';
 
     // 5. Screen reader & URL hash update
     const announcer = document.getElementById('aria-live-announcer');
@@ -350,12 +420,67 @@
     }
   }
 
+  function buildWorldDomainExtras(pid) {
+    const items = [];
+    const flares = window.SOLAR_FLARE_CLASSES;
+    const solarCycle = window.SOLAR_CYCLE_TELEMETRY;
+    const galactic = window.GALACTIC_VECTOR;
+    const metal = window.SOLAR_METALLICITY;
+    const locking = window.TIDAL_LOCKING_REGIMES;
+    const vanAllen = window.VAN_ALLEN_BELTS;
+    const precession = window.AXIAL_PRECESSION;
+    const roche = window.ROCHE_LIMIT_PHYSICS;
+    const resonance = window.TIDAL_RESONANCE_DATA;
+    const assists = window.GRAVITY_ASSIST_RECORDS;
+    const rings = window.RING_RESONANCE_DATA;
+    const titan = window.TITAN_HYDROLOGY;
+    const helio = window.HELIOSPHERE_PHYSICS;
+
+    if (pid === 'sun') {
+      if (solarCycle) items.push({ title: 'Solar Activity Cycle', text: `${solarCycle.cycle25Peak}. ${solarCycle.haleCycle}.` });
+      if (flares) items.push({ title: 'X-Ray Flare Scale (1 AU)', text: `M-Class: ${flares.M_Class}<br>X-Class: ${flares.X_Class}` });
+      if (galactic) items.push({ title: 'Galactic Motion', text: `${galactic.galactocentricDistance} at ${galactic.circularVelocity} (${galactic.galacticYear}); Dark Matter: ${galactic.localDarkMatterDensity}.` });
+      if (metal) items.push({ title: 'Primordial Metallicity', text: `${metal.photosphericIronRatio} &bull; Age: ${metal.nebularCollapseAge} &bull; Frost Line: ${metal.snowLineRadius}` });
+    } else if (pid === 'moon' && locking) {
+      items.push({ title: 'Spin-Orbit Coupling', text: locking.earthMoon });
+    } else if (pid === 'mercury' && locking) {
+      items.push({ title: 'Spin-Orbit Resonance', text: locking.mercurySun });
+    } else if (pid === 'earth') {
+      if (vanAllen) items.push({ title: 'Van Allen Radiation Belts', text: `<strong>Inner:</strong> ${vanAllen.innerBelt}<br><strong>Outer:</strong> ${vanAllen.outerBelt}` });
+      if (precession) items.push({ title: 'Axial Precession', text: `${precession.earthCycle}. ${precession.futurePoleStar}.` });
+    } else if (pid === 'mars' && roche) {
+      items.push({ title: 'Roche Limit & Phobos Fate', text: roche.phobosMarsFate });
+    } else if (pid === 'jupiter') {
+      if (resonance) items.push({ title: 'Galilean Tidal Resonance', text: `${resonance.laplaceResonance}.<br>${resonance.ioTidalHeating}; ${resonance.europaOceanHeating}.` });
+      if (assists) items.push({ title: 'Gravity-Assist Slingshots', text: `<strong>Voyager 1:</strong> ${assists.voyager1Jupiter}<br><strong>New Horizons:</strong> ${assists.newHorizonsJupiter}` });
+    } else if (pid === 'saturn') {
+      if (rings) items.push({ title: 'Ring Lindblad Resonances', text: `<strong>Cassini Division:</strong> ${rings.cassiniDivision}<br><strong>Encke Gap:</strong> ${rings.enckeGap}` });
+      if (roche) items.push({ title: 'Fluid Roche Limit', text: roche.saturnFluidRoche });
+      if (titan) items.push({ title: 'Titan Methane Hydrology', text: `${titan.surfacePressure}. ${titan.seas}.` });
+      if (resonance) items.push({ title: 'Enceladus Cryovolcanism', text: resonance.enceladusPlumes });
+    } else if (pid === 'neptune') {
+      if (assists) items.push({ title: 'Triton Polar Deflection', text: assists.voyager2Neptune });
+      if (helio) items.push({ title: 'Outer Heliosheath Gate', text: helio.heliopause });
+    }
+
+    if (!items.length) return '';
+    return `
+      <div class="physics-cell physics-cell-wide">
+        <h4>Specialized Planetary &amp; Dynamical Telemetry</h4>
+        <div class="physics-subgrid">
+          ${items.map((it) => `<div class="physics-subitem"><p><strong>${it.title}:</strong> ${it.text}</p></div>`).join('')}
+        </div>
+      </div>
+    `;
+  }
+
   function buildPhysicsGridCells(planet) {
     const pid = planet.id;
     const phys = planet.physics || {};
     const flux = (window.SOLAR_FLUX_TELEMETRY && window.SOLAR_FLUX_TELEMETRY[pid]) || {};
     const orbVel = computeOrbitalVelocity(phys.semiMajorAU, phys.eccentricity || 0);
     const escVel = phys.massKg && phys.radiusKm ? computeEscapeVelocity(phys.massKg, phys.radiusKm) : '617.7';
+    const schwarz = phys.massKg ? computeSchwarzschild(phys.massKg) : '2.95 km';
     const spectra = (window.PLANETARY_SPECTRA && window.PLANETARY_SPECTRA[pid]) ||
       'Thermal blackbody continuum and hydrogen-alpha Balmer lines.';
     const albedo = window.PLANETARY_ALBEDO && window.PLANETARY_ALBEDO[pid];
@@ -392,18 +517,19 @@
         <p>${flux.irradiance || '1,361 W/m²'}<br>Radiation Pressure: ${flux.radiationPressure || '4.54 µPa'}</p>
       </div>
       <div class="physics-cell">
-        <h4>Orbital Dynamics</h4>
-        <p>Velocity: <strong>${orbVel} km/s</strong><br>Escape: <strong>${escVel} km/s</strong> &bull; Light Delay: ${formatLightTime(phys.lightTimeFromSunMin)}</p>
+        <h4>Orbital &amp; Relativistic Dynamics</h4>
+        <p>Orbital: <strong>${orbVel} km/s</strong> &bull; Escape: <strong>${escVel} km/s</strong><br>Light Delay: ${formatLightTime(phys.lightTimeFromSunMin)} &bull; Schwarzschild: <strong>${schwarz}</strong></p>
       </div>
       <div class="physics-cell">
         <h4>Absorption Spectroscopy</h4>
         <p>${spectra}</p>
       </div>
       <div class="physics-cell">
-        <h4>Optical Reflectivity &amp; Field</h4>
+        <h4>${contextTitle}</h4>
         ${albedoHtml}
         <p style="margin-top:0.75rem;">${contextBody}</p>
       </div>
+      ${buildWorldDomainExtras(pid)}
     `;
   }
 
@@ -417,7 +543,6 @@
       const nextTab = index === planets.length - 1 ? { id: 'compare', name: 'Compare Telemetry' } : { id: planets[index + 1].id, name: planets[index + 1].name };
       const phys = planet.physics || {};
       const earthG = phys.gravityMS2 ? (phys.gravityMS2 / 9.807) : 1.0;
-      const schwarz = phys.massKg ? computeSchwarzschild(phys.massKg) : '2.95 km';
       const orbVel = computeOrbitalVelocity(phys.semiMajorAU, phys.eccentricity || 0);
 
       const ledgerCells = [
@@ -489,6 +614,7 @@
                 class="chapter-video-element"
                 data-src="${planet.videoSrc}"
                 poster="${planet.posterSrc || ''}"
+                autoplay
                 loop
                 muted
                 playsinline
@@ -650,7 +776,15 @@
   /* ============================================================================
      5. COMPARE LAB (#compare)
      ============================================================================ */
+  function clearEphemerisTimer() {
+    if (state.ephemerisTimer) {
+      clearInterval(state.ephemerisTimer);
+      state.ephemerisTimer = null;
+    }
+  }
+
   function renderCompareLabView(viewName) {
+    clearEphemerisTimer();
     state.activeLabView = viewName;
     const stage = document.getElementById('compare-lab-stage');
     if (!stage) return;
@@ -772,6 +906,14 @@
         `;
       }).join('');
 
+      const maxR = Math.max(lRad, rRad, 1);
+      const lOrbPx = Math.max(5, Math.round((lRad / maxR) * 68));
+      const rOrbPx = Math.max(5, Math.round((rRad / maxR) * 68));
+      const auPos = (au) => Math.min(98, Math.max(2, Math.sqrt(Math.max(0, au) / 30.05) * 96 + 2));
+      const lAuPos = auPos(lAu);
+      const rAuPos = auPos(rAu);
+      const edgeClass = (pos) => (pos < 14 ? 'edge-left' : pos > 84 ? 'edge-right' : '');
+
       stage.innerHTML = `
         <div class="vs-duo-stage">
           ${buildSpecimen(leftP, 'left')}
@@ -780,6 +922,58 @@
             <span class="vs-ratio-note">${scaleRatioText}</span>
           </div>
           ${buildSpecimen(rightP, 'right')}
+        </div>
+        <div class="vs-scale-strip">
+          <div class="vs-scale-card">
+            <div class="vs-scale-kicker">
+              <span>Proportional Diameter</span>
+              <span>${scaleRatioText}</span>
+            </div>
+            <div class="vs-discs-row">
+              <div class="vs-disc-unit">
+                <div class="vs-disc-frame">
+                  <div class="vs-disc-orb" style="width:${lOrbPx}px;height:${lOrbPx}px;background:${leftP.accentColor};"></div>
+                </div>
+                <div class="vs-disc-meta">
+                  <span class="vs-disc-name">${leftP.name}</span>
+                  <span class="vs-disc-size">${(lRad * 2).toLocaleString()} km</span>
+                </div>
+              </div>
+              <div class="vs-disc-unit">
+                <div class="vs-disc-frame">
+                  <div class="vs-disc-orb" style="width:${rOrbPx}px;height:${rOrbPx}px;background:${rightP.accentColor};"></div>
+                </div>
+                <div class="vs-disc-meta">
+                  <span class="vs-disc-name">${rightP.name}</span>
+                  <span class="vs-disc-size">${(rRad * 2).toLocaleString()} km</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="vs-scale-card vs-au-ruler">
+            <div class="vs-scale-kicker">
+              <span>Heliocentric Distance Scale</span>
+              <span>${lAu} AU &harr; ${rAu} AU</span>
+            </div>
+            <div class="vs-au-track">
+              <div class="vs-au-line"></div>
+              <div class="vs-au-pin top ${edgeClass(lAuPos)}" style="left:${lAuPos.toFixed(1)}%;">
+                <span class="vs-au-tag">${leftP.name.replace('The ', '')} (${lAu} AU)</span>
+                <span class="vs-au-dot" style="background:${leftP.accentColor};"></span>
+              </div>
+              <div class="vs-au-pin bottom ${edgeClass(rAuPos)}" style="left:${rAuPos.toFixed(1)}%;">
+                <span class="vs-au-dot" style="background:${rightP.accentColor};"></span>
+                <span class="vs-au-tag">${rightP.name.replace('The ', '')} (${rAu} AU)</span>
+              </div>
+            </div>
+            <div class="vs-au-axis-labels">
+              <span>0 AU (Sol)</span>
+              <span>1 AU (Earth)</span>
+              <span>5.2 AU (Jupiter)</span>
+              <span>19.2 AU</span>
+              <span>30.1 AU (Neptune)</span>
+            </div>
+          </div>
         </div>
         <div class="vs-ledger">${ledgerHtml}</div>
         <div class="vs-actions-row">
@@ -811,6 +1005,7 @@
         });
       });
 
+      syncActiveVideoPlayback(state.activeTab);
       return;
     }
 
@@ -833,12 +1028,17 @@
           </table>
         </div>
       `;
+      syncActiveVideoPlayback(state.activeTab);
       return;
     }
 
     if (viewName === 'moons') {
       const moons = window.OCEAN_MOONS_DATA || [];
       const dwarfs = window.DWARF_PLANETS_DATA || [];
+      const locking = window.TIDAL_LOCKING_REGIMES || {};
+      const res = window.TIDAL_RESONANCE_DATA || {};
+      const titan = window.TITAN_HYDROLOGY || {};
+      const oort = window.OORT_CLOUD_DOSSIER || {};
       stage.innerHTML = `
         <div class="mono-kicker" style="margin-bottom:0.8rem;">Subsurface Ocean Moons</div>
         <div class="lab-cards-grid">
@@ -860,13 +1060,36 @@
             </div>
           `).join('')}
         </div>
+        <div class="mono-kicker" style="margin-bottom:0.8rem;">Orbital Resonances, Titan Seas &amp; Oort Cloud</div>
+        <div class="lab-cards-grid">
+          <div class="lab-card">
+            <span class="lab-card-tag">Spin-Orbit Coupling</span>
+            <h4>Tidal Locking Regimes</h4>
+            <p><strong>Earth–Moon:</strong> ${locking.earthMoon || ''}<br><strong>Pluto–Charon:</strong> ${locking.plutoCharon || ''}<br><strong>Mercury–Sun:</strong> ${locking.mercurySun || ''}</p>
+          </div>
+          <div class="lab-card">
+            <span class="lab-card-tag">4 : 2 : 1 Resonance &amp; Cryovolcanism</span>
+            <h4>Tidal Heating &amp; Titan</h4>
+            <p><strong>Laplace:</strong> ${res.laplaceResonance || ''}<br><strong>Io Flux:</strong> ${res.ioTidalHeating || ''}<br><strong>Titan Seas:</strong> ${titan.seas || ''}</p>
+          </div>
+          <div class="lab-card">
+            <span class="lab-card-tag">2,000 – 100,000 AU Reservoir</span>
+            <h4>Oort Cloud Dossier</h4>
+            <p><strong>Inner Hills:</strong> ${oort.innerHillsCloud || ''}<br><strong>Outer Shell:</strong> ${oort.outerSphericalCloud || ''}<br><strong>Mass:</strong> ${oort.massEstimate || ''}</p>
+          </div>
+        </div>
       `;
+      syncActiveVideoPlayback(state.activeTab);
       return;
     }
 
     if (viewName === 'exoplanets') {
       const exos = window.EXOPLANET_BENCHMARKS || [];
       const probes = window.INTERSTELLAR_TRAJECTORIES || {};
+      const helio = window.HELIOSPHERE_PHYSICS || {};
+      const assists = window.GRAVITY_ASSIST_RECORDS || {};
+      const gal = window.GALACTIC_VECTOR || {};
+      const metal = window.SOLAR_METALLICITY || {};
       stage.innerHTML = `
         <div class="lab-card" style="border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line-subtle);padding:1.4rem 0;margin-bottom:2.2rem;">
           <span class="lab-card-tag">Habitable Zone Simulator (<span id="hz-lum-readout">1.00</span> L<sub>&odot;</sub>)</span>
@@ -902,6 +1125,24 @@
             `;
           }).join('')}
         </div>
+        <div class="mono-kicker" style="margin-bottom:0.8rem;">Heliosphere Boundary, Gravity Assists &amp; Galactic Context</div>
+        <div class="lab-cards-grid">
+          <div class="lab-card">
+            <span class="lab-card-tag">Solar Wind Termination (~85 – 121 AU)</span>
+            <h4>Heliospheric Boundary Physics</h4>
+            <p><strong>Termination Shock:</strong> ${helio.terminationShock || ''}<br><strong>Heliopause:</strong> ${helio.heliopause || ''}<br><strong>Plasma Jump:</strong> ${helio.plasmaDensityJump || ''}</p>
+          </div>
+          <div class="lab-card">
+            <span class="lab-card-tag">Delta-V Slingshot Mechanics</span>
+            <h4>Planetary Gravity Assists</h4>
+            <p><strong>Voyager 1:</strong> ${assists.voyager1Jupiter || ''}<br><strong>New Horizons:</strong> ${assists.newHorizonsJupiter || ''}<br><strong>Cassini:</strong> ${assists.cassiniVenusVenusEarthJupiter || ''}</p>
+          </div>
+          <div class="lab-card">
+            <span class="lab-card-tag">Orion Spur &amp; Nebula Baseline</span>
+            <h4>Galactic &amp; Solar Baseline</h4>
+            <p><strong>Galactocentric Orbit:</strong> ${gal.galactocentricDistance || ''} (${gal.galacticYear || ''})<br><strong>Metallicity:</strong> ${metal.photosphericIronRatio || ''}<br><strong>Snow Line:</strong> ${metal.snowLineRadius || ''}</p>
+          </div>
+        </div>
       `;
 
       const hzSlider = document.getElementById('hz-lum-slider');
@@ -911,6 +1152,142 @@
         document.getElementById('hz-bounds-output').textContent =
           `Habitable Ring: ${Math.sqrt(lum / 1.1).toFixed(2)} AU — ${Math.sqrt(lum / 0.53).toFixed(2)} AU`;
       });
+      syncActiveVideoPlayback(state.activeTab);
+      return;
+    }
+
+    if (viewName === 'transit') {
+      const roche = window.ROCHE_LIMIT_PHYSICS || {};
+      const signalTargets = [
+        { id: 'moon', label: 'The Moon (Perigee / Mean)', oneWaySec: 1.28, distLabel: '384,400 km (0.0026 AU)' },
+        { id: 'venus', label: 'Venus (Closest Conjunction)', oneWaySec: 138, distLabel: '41.4M km (0.277 AU)' },
+        { id: 'sun', label: 'The Sun (Photosphere)', oneWaySec: 499, distLabel: '149.6M km (1.000 AU)' },
+        { id: 'mars', label: 'Mars (Mean Orbital Distance)', oneWaySec: 760, distLabel: '227.9M km (1.524 AU)' },
+        { id: 'jupiter', label: 'Jupiter (Average Baseline)', oneWaySec: 2597, distLabel: '778.5M km (5.204 AU)' },
+        { id: 'saturn', label: 'Saturn (Ring Plane)', oneWaySec: 4781, distLabel: '1.434B km (9.582 AU)' },
+        { id: 'uranus', label: 'Uranus (Ice Frontier)', oneWaySec: 9591, distLabel: '2.875B km (19.22 AU)' },
+        { id: 'neptune', label: 'Neptune (Outer Planet)', oneWaySec: 14995, distLabel: '4.495B km (30.05 AU)' },
+        { id: 'pluto', label: 'Pluto (Kuiper Belt)', oneWaySec: 19701, distLabel: '5.906B km (39.48 AU)' },
+        { id: 'voyager1', label: 'Voyager 1 (Interstellar Medium)', oneWaySec: 81338, distLabel: '24.38B km (163.0 AU)' }
+      ];
+
+      function fmtSec(sec) {
+        if (sec < 60) return `${sec.toFixed(2)} s`;
+        const h = Math.floor(sec / 3600);
+        const m = Math.floor((sec % 3600) / 60);
+        const s = Math.round(sec % 60);
+        return h > 0 ? `${h}h ${m}m ${s}s` : `${m}m ${s}s`;
+      }
+
+      stage.innerHTML = `
+        <div class="transit-stage-grid">
+          <div class="transit-video-card">
+            <div class="transit-video-wrap">
+              <video
+                id="to-mars-video"
+                class="transit-video"
+                data-src="videos/to_mars.mp4"
+                poster="videos/mars_3d_cinema.jpg"
+                loop
+                muted
+                playsinline
+                preload="none"
+              ></video>
+            </div>
+            <h3 class="transit-card-title">Earth &rarr; Mars Hohmann Transfer</h3>
+            <p class="transit-card-copy">Minimum-energy elliptical interplanetary transfer intersects Mars after roughly 180&deg; of heliocentric travel during alignment windows occurring every ~26 months. ${roche.phobosMarsFate ? 'At arrival, inner moon Phobos sits near decay: ' + roche.phobosMarsFate + '.' : ''}</p>
+            <div class="transit-metrics-row">
+              <div>
+                <span class="transit-metric-val">~259 Days</span>
+                <span class="transit-metric-key">One-Way Cruise Duration</span>
+              </div>
+              <div>
+                <span class="transit-metric-val">~2.94 km/s</span>
+                <span class="transit-metric-key">Trans-Mars Injection &Delta;v</span>
+              </div>
+              <div>
+                <span class="transit-metric-val">~780 Days</span>
+                <span class="transit-metric-key">Synodic Launch Window</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="signal-sim-card">
+            <div class="ephemeris-bar">
+              <span>Live Julian Ephemeris</span>
+              <strong id="live-jd-readout">JD ${getCurrentJulianDate().toFixed(5)}</strong>
+            </div>
+
+            <div>
+              <h3 class="transit-card-title" style="font-size:1.5rem;">Deep Space Radio Ping</h3>
+              <p class="transit-card-copy">Calculate one-way photon propagation and round-trip mission command latency at speed <em>c</em> (299,792.458 km/s).</p>
+            </div>
+
+            <div class="signal-controls-row">
+              <select id="signal-target-select" class="signal-select" aria-label="Select deep space radio target">
+                ${signalTargets.map((t, i) => `<option value="${i}" ${t.id === 'mars' ? 'selected' : ''}>${t.label}</option>`).join('')}
+              </select>
+              <button type="button" id="signal-ping-btn" class="signal-ping-btn">Transmit Signal</button>
+            </div>
+
+            <div class="signal-track-box">
+              <div class="signal-track-ends">
+                <span>Earth Deep Space Network</span>
+                <span id="signal-dest-label">Mars (Mean Orbital Distance)</span>
+              </div>
+              <div class="signal-track-bar">
+                <div class="signal-beam" id="signal-beam" style="width:100%;"></div>
+              </div>
+            </div>
+
+            <div class="signal-readout-grid">
+              <div>
+                <span class="transit-metric-val" id="sig-oneway">12m 40s</span>
+                <span class="transit-metric-key">One-Way Light Time</span>
+              </div>
+              <div>
+                <span class="transit-metric-val" id="sig-rtt">25m 20s</span>
+                <span class="transit-metric-key">Round-Trip Command Delay</span>
+              </div>
+              <div>
+                <span class="transit-metric-val" id="sig-dist">227.9M km (1.524 AU)</span>
+                <span class="transit-metric-key">Mean Signal Path</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const sel = document.getElementById('signal-target-select');
+      const beam = document.getElementById('signal-beam');
+      const updateSignalReadout = (animate) => {
+        const t = signalTargets[parseInt(sel?.value || '3', 10)] || signalTargets[3];
+        document.getElementById('signal-dest-label').textContent = t.label;
+        document.getElementById('sig-oneway').textContent = fmtSec(t.oneWaySec);
+        document.getElementById('sig-rtt').textContent = fmtSec(t.oneWaySec * 2);
+        document.getElementById('sig-dist').textContent = t.distLabel;
+        if (beam && animate) {
+          beam.style.transition = 'none';
+          beam.style.width = '0%';
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              beam.style.transition = 'width 1.1s cubic-bezier(0.22, 1, 0.36, 1)';
+              beam.style.width = '100%';
+            });
+          });
+        }
+      };
+
+      sel?.addEventListener('change', () => updateSignalReadout(true));
+      document.getElementById('signal-ping-btn')?.addEventListener('click', () => updateSignalReadout(true));
+
+      state.ephemerisTimer = setInterval(() => {
+        if (state.activeTab !== 'compare' || state.activeLabView !== 'transit') return;
+        const jdEl = document.getElementById('live-jd-readout');
+        if (jdEl) jdEl.textContent = `JD ${getCurrentJulianDate().toFixed(5)}`;
+      }, 1000);
+
+      syncActiveVideoPlayback(state.activeTab);
     }
   }
 
@@ -943,38 +1320,117 @@
     const results = document.getElementById('search-results-list');
     if (!modal || !input || !results) return;
 
-    const corpus = [
-      ...(window.PLANETS_DATA || []).map((p) => ({
+    const corpus = [];
+    (window.PLANETS_DATA || []).forEach((p) => {
+      const landmarks = p.story?.landmarks || [];
+      const missions = p.missions || [];
+      const flipText = (p.flipFacts || []).map((f) => `${f.hook} ${f.fact}`).join(' ');
+      corpus.push({
         tab: p.id,
         title: p.name,
         sub: `${p.classification} — ${p.tagline}`,
-        blob: `${p.name} ${p.classification} ${p.tagline} ${p.story.overview} ${p.story.atmosphere} ${p.story.structure}`.toLowerCase()
-      })),
-      { tab: 'compare', title: 'Compare Telemetry Lab', sub: 'Versus Comparator, Ocean Moons, Habitable Zones', blob: 'compare vs matrix europa enceladus titan pluto eris voyager trappist' },
-      { tab: 'quiz', title: 'Solar System Quiz', sub: 'Explorer & Astrophysicist Assessments', blob: 'quiz test questions assessment' }
-    ];
+        cta: 'Open World →',
+        blob: `${p.name} ${p.classification} ${p.tagline} ${p.story.overview} ${p.story.atmosphere} ${p.story.structure} ${flipText}`.toLowerCase()
+      });
 
+      missions.forEach((m) => {
+        corpus.push({
+          tab: p.id,
+          scrollTargetId: `${p.id}-missions`,
+          title: `${m.name} (${p.name})`,
+          sub: `${m.year} Mission — ${m.role}`,
+          cta: 'Mission →',
+          blob: `${m.name} ${m.year} ${m.role} ${p.name} mission spacecraft`.toLowerCase()
+        });
+      });
+
+      landmarks.forEach((l) => {
+        corpus.push({
+          tab: p.id,
+          scrollTargetId: `${p.id}-landmarks`,
+          title: `${l.name} (${p.name})`,
+          sub: `${l.metric} — ${l.note}`,
+          cta: 'Landmark →',
+          blob: `${l.name} ${l.metric} ${l.note} ${p.name} landmark feature`.toLowerCase()
+        });
+      });
+    });
+
+    (window.OCEAN_MOONS_DATA || []).forEach((m) => {
+      corpus.push({
+        tab: 'compare',
+        compareLab: 'moons',
+        title: `${m.name} (${m.parent} System)`,
+        sub: `Subsurface Ocean Moon — ${m.oceanDepth} (${m.oceanVolume})`,
+        cta: 'Moons & Dwarfs →',
+        blob: `${m.name} ${m.parent} ocean moon ${m.oceanDepth} ${m.energySource} tidal`.toLowerCase()
+      });
+    });
+
+    (window.DWARF_PLANETS_DATA || []).forEach((d) => {
+      corpus.push({
+        tab: 'compare',
+        compareLab: 'moons',
+        title: `${d.name} (Dwarf Planet)`,
+        sub: `${d.semiMajorAU} AU • ${d.diameter} — ${d.anomaly}`,
+        cta: 'Moons & Dwarfs →',
+        blob: `${d.name} dwarf kuiper belt ${d.anomaly}`.toLowerCase()
+      });
+    });
+
+    (window.EXOPLANET_BENCHMARKS || []).forEach((e) => {
+      corpus.push({
+        tab: 'compare',
+        compareLab: 'exoplanets',
+        title: `${e.name} (Exoplanet)`,
+        sub: `ESI ${(e.habitabilityIndex * 100).toFixed(0)}% • ${e.hostStar} • ${e.orbitalPeriod}`,
+        cta: 'Exoplanets →',
+        blob: `${e.name} ${e.hostStar} exoplanet habitable zone`.toLowerCase()
+      });
+    });
+
+    corpus.push(
+      { tab: 'compare', compareLab: 'versus', title: 'Compare Telemetry Lab', sub: 'Side-by-Side Scale Discs, AU Ruler & World Matrix', cta: 'Compare →', blob: 'compare vs versus matrix diameter scale distance ruler' },
+      { tab: 'compare', compareLab: 'moons', title: 'Oort Cloud & Tidal Regimes', sub: 'Inner Hills Cloud, Pluto-Charon Lock & Titan Methane Seas', cta: 'Moons & Dwarfs →', blob: 'oort cloud hills tidal lock pluto charon titan kraken mare cassini division' },
+      { tab: 'compare', compareLab: 'exoplanets', title: 'Heliosphere, Voyager Probes & Gravity Assists', sub: 'Termination Shock, Heliopause ~121 AU, VVEJ Delta-V', cta: 'Boundary →', blob: 'heliopause heliosphere termination shock voyager pioneer new horizons gravity assist galactic vector' },
+      { tab: 'compare', compareLab: 'transit', title: 'Mars Hohmann Transit & Radio Signal Delay', sub: '8.5-Month Transfer Video, Light-Speed Delay & Live Julian Date', cta: 'Transit & Signals →', blob: 'transit hohmann mars signal delay radio ping light speed julian date ephemeris roche phobos' },
+      { tab: 'quiz', quizMode: 'kids', title: 'Explorer Quiz (Kids)', sub: '12 Timed Solar System Questions', cta: 'Start Quiz →', blob: 'quiz explorer kids test assessment' },
+      { tab: 'quiz', quizMode: 'adults', title: 'Astrophysicist Quiz (Adults)', sub: '12 Deep Astrophysics & Orbital Mechanics Questions', cta: 'Start Quiz →', blob: 'quiz astrophysicist adults test orbital mechanics' }
+    );
+
+    let lastMatched = [];
     function render(q) {
       const term = (q || '').toLowerCase().trim();
-      const matched = term ? corpus.filter((item) => item.blob.includes(term)) : corpus.slice(0, 6);
+      const matched = term ? corpus.filter((item) => item.blob.includes(term)).slice(0, 12) : corpus.slice(0, 6);
+      lastMatched = matched;
       if (!matched.length) {
-        results.innerHTML = `<div style="padding:1.2rem;color:var(--text-muted);text-align:center;">No matches for "${q}"</div>`;
+        const empty = document.createElement('div');
+        empty.style.cssText = 'padding:1.2rem;color:var(--text-muted);text-align:center;';
+        empty.textContent = `No matches for "${q}"`;
+        results.replaceChildren(empty);
         return;
       }
-      results.innerHTML = matched.map((m) => `
-        <button type="button" class="search-result-item" data-jump="${m.tab}">
+      results.innerHTML = matched.map((m, idx) => `
+        <button type="button" class="search-result-item" data-search-idx="${idx}">
           <div>
             <strong>${m.title}</strong>
             <div class="search-res-sub">${m.sub}</div>
           </div>
-          <span class="search-res-cta">Open Tab &rarr;</span>
+          <span class="search-res-cta">${m.cta || 'Open Tab →'}</span>
         </button>
       `).join('');
 
       results.querySelectorAll('.search-result-item').forEach((btn) => {
         btn.addEventListener('click', () => {
+          const item = lastMatched[parseInt(btn.getAttribute('data-search-idx'), 10)];
           closeModal();
-          switchTab(btn.getAttribute('data-jump'));
+          if (item) {
+            switchTab(item.tab, {
+              scrollTargetId: item.scrollTargetId,
+              compareLab: item.compareLab,
+              quizMode: item.quizMode
+            });
+          }
         });
       });
     }
@@ -1022,6 +1478,7 @@
     const fbBox = document.getElementById('quiz-feedback-box');
     const fbStatus = document.getElementById('feedback-status');
     const fbText = document.getElementById('feedback-text');
+    const fbJumpBtn = document.getElementById('quiz-planet-jump-btn');
     const nextBtn = document.getElementById('quiz-next-btn');
     const restartBtn = document.getElementById('quiz-restart-btn');
     const kidsBtn = document.getElementById('btn-mode-kids');
@@ -1068,6 +1525,7 @@
       scoreEl.textContent = `Score ${state.quizScore}`;
       qText.textContent = q.question;
       fbBox.style.display = 'none';
+      if (fbJumpBtn) fbJumpBtn.hidden = true;
       nextBtn.style.display = 'none';
 
       grid.innerHTML = '';
@@ -1124,6 +1582,16 @@
       streakEl.textContent = `Streak ${state.quizStreak}`;
       scoreEl.textContent = `Score ${state.quizScore}`;
       fbText.textContent = q.explanation;
+      if (fbJumpBtn) {
+        const targetPlanet = q.planet ? getPlanetById(q.planet) : null;
+        if (targetPlanet) {
+          fbJumpBtn.textContent = `Inspect ${targetPlanet.name} Dossier →`;
+          fbJumpBtn.dataset.jumpPlanet = targetPlanet.id;
+          fbJumpBtn.hidden = false;
+        } else {
+          fbJumpBtn.hidden = true;
+        }
+      }
       fbBox.style.display = 'block';
       nextBtn.innerHTML = state.quizIndex === state.quizQuestions.length - 1 ? 'Complete Quiz &rarr;' : 'Next Question &rarr;';
       nextBtn.style.display = 'inline-block';
@@ -1162,6 +1630,12 @@
     window.__quizAdvance = () => {
       if (state.quizAnswered && nextBtn.style.display !== 'none') nextBtn.click();
     };
+    window.__quizStartMode = startQuiz;
+
+    fbJumpBtn?.addEventListener('click', () => {
+      const pid = fbJumpBtn.dataset.jumpPlanet;
+      if (pid) switchTab(pid);
+    });
 
     startQuiz('kids');
   }
